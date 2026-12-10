@@ -1,0 +1,43 @@
+name: update-store
+# Rebuild the store (docs/): icons, screenshots, categories, QR codes and the
+# list itself. Between two runs the pages and the desktop app already show new
+# projects and releases, which they read from GitHub directly; GitHub starts
+# scheduled runs late (often hours), so nothing depends on this schedule.
+# Another store or site can wait for it: it runs only when something changed.
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [store-update]
+  push:
+    branches: [main]
+    paths: [store.json, overrides.json, "web/**", "tools/**", .github/workflows/update-store.yml]
+
+concurrency:
+  group: update-store
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet --disable-pip-version-check pillow segno
+      - run: python3 tools/build.py
+      - name: Publish if something changed
+        run: |
+          git add docs
+          if git diff --cached --quiet; then echo "The store is up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Store: update from GitHub"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "::warning::Pages build not started"

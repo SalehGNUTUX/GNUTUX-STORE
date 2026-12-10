@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=GNUTUX Store
+Name[ar]=متجر GNUTUX
+Name[fr]=Boutique GNUTUX
+GenericName=App store
+GenericName[ar]=متجر التطبيقات
+GenericName[fr]=Boutique d'applications
+Comment=Every GNUTUX project: Linux apps, phone apps, web apps and terminal tools
+Comment[ar]=كل مشاريع GNUTUX: برامج لينكس، وتطبيقات الهاتف، وتطبيقات الويب، وأدوات الطرفية
+Comment[fr]=Tous les projets GNUTUX : applications Linux, mobiles, web et outils en terminal
+Exec=gnutux-store
+Icon=org.gnutux.Store
+Terminal=false
+Categories=System;PackageManager;
+Keywords=store;apps;install;gnutux;appimage;متجر;تطبيقات;تثبيت;boutique;
+StartupNotify=true

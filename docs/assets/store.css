@@ -1,0 +1,83 @@
+/* the filters hide cards and sections with the hidden attribute: .app's display:flex must not win */
+.store [hidden] { display:none !important; }
+.store { padding:34px 0 72px; }
+.intro h1 { color:var(--gold-hi); font-size:clamp(2rem,5vw,3rem); margin:.1em 0 .1em; }
+.intro p { color:var(--muted); margin:0 0 1.4em; max-width:760px; }
+.controls { position:sticky; top:64px; z-index:5; padding:12px 0 10px; margin-bottom:8px;
+  background:linear-gradient(180deg,var(--bg) 78%,rgba(7,6,10,0)); }
+.search { display:flex; align-items:center; gap:10px; background:var(--glass); border:1px solid var(--line);
+  border-radius:14px; padding:0 14px; max-width:520px; }
+.search:focus-within { border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,170,42,.18); }
+.search input { flex:1; background:none; border:0; color:var(--ink); font:inherit; padding:11px 0; outline:none; }
+.ic { width:18px; height:18px; flex:none; fill:currentColor; }
+.search .ic { color:var(--gold); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.chip { display:inline-flex; align-items:center; gap:7px; font:inherit; color:var(--ink); cursor:pointer;
+  background:rgba(217,170,42,.07); border:1px solid var(--line); border-radius:999px; padding:6px 14px; }
+.chip:hover { border-color:var(--gold); }
+.chip.on { background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#120E05; border-color:transparent; font-weight:700; }
+.chips.small .chip { padding:3px 12px; font-size:.92rem; }
+.chip .n, h2 .n { font-size:.8em; opacity:.75; }
+.cat { padding:22px 0 6px; }
+.cat h2 { font-size:1.35rem; display:flex; align-items:baseline; gap:10px; border-bottom:1px solid var(--line);
+  padding-bottom:8px; margin-bottom:16px; }
+.st-grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+.app { display:flex; gap:14px; align-items:flex-start; text-align:start; font:inherit; color:var(--ink); cursor:pointer;
+  background:var(--glass); border:1px solid var(--line); border-radius:18px; padding:16px;
+  box-shadow:inset 0 1px rgba(255,240,200,.07),0 10px 26px rgba(0,0,0,.4); transition:transform .15s, border-color .15s; }
+.app:hover, .app:focus-visible { transform:translateY(-2px); border-color:var(--gold); outline:none; }
+.ico { width:64px; height:64px; flex:none; border-radius:16px; overflow:hidden; display:grid; place-items:center;
+  background:rgba(255,255,255,.04); }
+.ico img { width:100%; height:100%; object-fit:contain; }
+.letter { width:100%; height:100%; display:grid; place-items:center; font-weight:800; font-size:1.9rem; color:#120E05;
+  background:radial-gradient(circle at 30% 25%,var(--gold-hi),var(--gold) 60%,#8a6a12); }
+.txt { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.txt b { font-size:1.05rem; }
+.desc { color:var(--muted); font-size:.93rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.pls { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+.pl { display:inline-flex; align-items:center; gap:4px; font-size:.78rem; color:var(--gold-hi);
+  border:1px solid var(--line); border-radius:999px; padding:1px 9px 1px 7px; }
+.pl .ic { width:14px; height:14px; }
+.empty { text-align:center; color:var(--muted); padding:40px 0; }
+.foot { color:var(--muted); font-size:.9rem; margin-top:40px; text-align:center; }
+dialog { border:1px solid var(--line); border-radius:22px; padding:0; color:var(--ink); max-width:min(860px,94vw);
+  width:100%; max-height:90vh; background:#0d0b08; box-shadow:0 30px 80px rgba(0,0,0,.7); }
+dialog::backdrop { background:rgba(0,0,0,.65); backdrop-filter:blur(4px); }
+.dlg-in { padding:24px; }
+.dh { display:flex; gap:16px; align-items:center; }
+.dh .ico { width:84px; height:84px; border-radius:20px; }
+.dh h2 { margin:0; font-size:1.5rem; }
+.dh .meta { color:var(--muted); font-size:.88rem; }
+.x { margin-inline-start:auto; align-self:flex-start; background:none; border:1px solid var(--line); color:var(--ink);
+  border-radius:999px; width:36px; height:36px; cursor:pointer; font-size:1.2rem; }
+.gal { display:flex; gap:12px; overflow-x:auto; padding:16px 0 6px; scroll-snap-type:x mandatory; }
+.gal img { height:300px; max-width:85%; border-radius:12px; border:1px solid var(--line); scroll-snap-align:start; object-fit:contain; background:#000; }
+.dsec { margin-top:18px; }
+.dsec h3 { color:var(--gold-hi); font-size:1rem; display:flex; align-items:center; gap:8px; margin:0 0 8px; }
+.dl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.dl .btn { margin:0; padding:.5em 1.1em; }
+.dl small { opacity:.72; font-weight:600; }
+.sysbar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 10px; font-size:.85rem; color:var(--muted); }
+.sysbar button { font:inherit; color:var(--ink); cursor:pointer; background:rgba(217,170,42,.07);
+  border:1px solid var(--line); border-radius:999px; padding:2px 10px; }
+.sysbar button.on { border-color:var(--gold); color:var(--gold-hi); font-weight:700; }
+.sums { margin-top:10px; font-size:.85rem; }
+.sums summary { cursor:pointer; color:var(--muted); }
+.sums .sha { display:grid; grid-template-columns:1fr auto; gap:2px 10px; margin-top:8px; padding-top:8px; border-top:1px solid rgba(217,170,42,.15); }
+.sums .sha span { grid-column:1 / -1; color:var(--ink); }
+.sha { display:flex; gap:8px; align-items:center; font-size:.8rem; color:var(--muted); margin-top:6px; flex-wrap:wrap; }
+.sha code { direction:ltr; unicode-bidi:isolate; word-break:break-all; }
+.sha button { font:inherit; background:none; border:1px solid var(--line); color:var(--ink); border-radius:8px; cursor:pointer; padding:0 8px; }
+.qr { display:flex; gap:14px; align-items:center; margin-top:10px; }
+.qr img { width:120px; height:120px; border-radius:10px; }
+.links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+@media (max-width:640px) { .gal img { height:220px; } .st-grid { grid-template-columns:1fr; }
+  /* phones: the filters scroll with the page (sticky, they covered half the
+     screen and the cards under them), each row of chips swipes sideways */
+  .controls { position:static; background:none; padding-bottom:0; }
+  .chips { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:4px;
+    -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; white-space:nowrap; } }
+@media (prefers-reduced-motion:reduce) { .app { transition:none; } }
+.pl.new { background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#120E05; border-color:transparent; font-weight:700; padding:1px 9px; }

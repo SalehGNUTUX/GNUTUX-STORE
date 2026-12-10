@@ -1,0 +1,1335 @@
+#!/usr/bin/python3
+# GNUTUX Store: every GNUTUX project in one place (Linux apps, Android apps, web
+# apps, terminal tools), from the catalog the store's website publishes
+# (tools/build.py) plus what GitHub has newer: new projects and releases show
+# as soon as they are published. https://github.com/SalehGNUTUX/GNUTUX-STORE
+#
+#   gnutux-store                open the store
+#   gnutux-store --app GT-SALAT open an app's page
+#   gnutux-store --page updates open a list (all, installed, updates)
+#
+# Linux apps install for the current user, without administrator rights:
+#   AppImage -> ~/Applications/<id>.AppImage, checked against the release's
+#               SHA-256, with a menu entry; updated and removed from here;
+#   Flatpak bundle (when there is no AppImage) -> flatpak install --user.
+# Web apps can get a menu entry; Android apps show a QR code to the APK.
+# State: ~/.local/share/gnutux-store/installed.json; cache: ~/.cache/gnutux-store
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+import copy
+import hashlib
+import http.client
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
+
+APP_ID = "org.gnutux.Store"
+
+
+def settings():
+    """Which store this is: /etc/gnutux-store.json {"site": ..., "owner": ...} for
+    another developer's store (README.md), GNUTUX_STORE_URL for a test copy."""
+    conf = {}
+    try:
+        with open("/etc/gnutux-store.json", encoding="utf-8") as f:
+            conf = json.load(f)
+    except (OSError, ValueError):
+        pass
+    return (os.environ.get("GNUTUX_STORE_URL") or conf.get("site") or "https://salehgnutux.github.io/GNUTUX-STORE/",
+            conf.get("owner") or "SalehGNUTUX")
+
+
+SITE, OWNER = settings()
+API = "https://api.github.com/"
+LIVE_KEEP, LIVE_MOST = 600, 8  # seconds a GitHub answer is kept; projects asked about at each start
+CACHE = os.path.join(GLib.get_user_cache_dir(), "gnutux-store")
+DATA_DIR = os.path.join(GLib.get_user_data_dir(), "gnutux-store")
+INSTALLED = os.path.join(DATA_DIR, "installed.json")
+ICON_DIR = os.path.join(DATA_DIR, "icons")
+APPS_DIR = os.path.join(GLib.get_home_dir(), "Applications")
+DESKTOP_DIR = os.path.join(GLib.get_user_data_dir(), "applications")
+WELCOME_STATE = os.path.join(GLib.get_user_config_dir(), "gnutux", "welcome.json")
+# Files are downloaded only from the project's own GitHub releases.
+ALLOWED = (f"https://github.com/{OWNER}/",)
+SAFE_ID = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
+SAFE_MEDIA = re.compile(r"^media/[a-z0-9._-]+/[A-Za-z0-9._-]+$")
+
+UI = {
+    "ar": {
+        "title": "متجر GNUTUX", "sub": "كل مشاريع GNUTUX الحرة",
+        "all": "كل التطبيقات", "installed": "المثبّتة", "updates": "التحديثات",
+        "search": "ابحث عن تطبيق…", "refresh": "تحديث القائمة",
+        "p_all": "الكل", "desktop": "لينكس", "android": "أندرويد", "web": "ويب", "cli": "الطرفية",
+        "offline": "تعذّر الاتصال بالإنترنت؛ تُعرض آخر قائمة محفوظة.",
+        "first_offline": "تعذّر تنزيل قائمة التطبيقات. تحقّق من الاتصال بالإنترنت ثم أعد المحاولة.",
+        "retry": "أعد المحاولة", "loading": "جارٍ تحميل التطبيقات…",
+        "empty": "لا يوجد تطبيق هنا.", "empty_installed": "لم تثبّت أي تطبيق من المتجر بعد.",
+        "empty_updates": "كل تطبيقاتك محدّثة.",
+        "is_installed": "مثبّت", "has_update": "تحديث متاح", "in_system": "مثبّت مع النظام", "back": "رجوع",
+        "system_note": "هذا البرنامج مثبّت مع النظام، ويُحدَّث مع تحديثاته.",
+        "install": "ثبّت", "update": "حدّث إلى {v}", "remove": "أزل", "run": "شغّل",
+        "installing": "جارٍ التنزيل… {p}", "verifying": "جارٍ التحقق والتثبيت…",
+        "done_install": "ثُبّت {n}، وتجده في قائمة التطبيقات.", "done_remove": "أُزيل {n}.",
+        "fail": "تعذّر التثبيت: {e}", "bad_sum": "بصمة الملف لا تطابق بصمة الإصدار؛ حُذف الملف ولم يُثبَّت.",
+        "verified": "تُحقِّق من الملف ببصمة SHA-256.", "unverified": "لم ينشر هذا الإصدار بصمة SHA-256، فلم يُتحقَّق من الملف.",
+        "appimage_note": "يُثبَّت لك وحدك دون صلاحيات المدير، في مجلد ~/Applications.",
+        "flatpak_note": "يُثبَّت عبر Flatpak لك وحدك.",
+        "pkg_note": "هذه الحزم لأنظمة أخرى؛ GNUTUX OS نظام ذرّي لا يثبّت حزم deb وrpm مباشرة.",
+        "pkg_note_other": "نزّل الحزمة المناسبة لتوزيعتك (deb أو rpm) وثبّتها بمدير الحزم.",
+        "no_linux_file": "لا يوجد ملف تثبيت للينكس في آخر إصدار؛ راجع صفحة المشروع.",
+        "open": "افتح", "add_menu": "أضف إلى القائمة", "remove_menu": "أزل من القائمة",
+        "menu_added": "أُضيف {n} إلى قائمة التطبيقات.",
+        "scan": "امسح الرمز بكاميرا هاتفك لتنزيل التطبيق، أو انسخ الرابط.",
+        "copy_link": "انسخ الرابط", "copied": "نُسخ الرابط", "download": "نزّل",
+        "cli_hint": "أداة تعمل في الطرفية؛ تعليمات تثبيتها في صفحة المشروع.",
+        "source": "الشيفرة المصدرية", "page": "صفحة المشروع",
+        "version": "الإصدار {v}", "updated": "آخر تحديث {d}", "license": "الرخصة {l}",
+        "other_files": "ملفات أخرى", "sections": "الأقسام",
+    },
+    "en": {
+        "title": "GNUTUX Store", "sub": "Every free GNUTUX project",
+        "all": "All apps", "installed": "Installed", "updates": "Updates",
+        "search": "Search apps…", "refresh": "Refresh the list",
+        "p_all": "All", "desktop": "Linux", "android": "Android", "web": "Web", "cli": "Terminal",
+        "offline": "No internet connection; showing the last saved list.",
+        "first_offline": "The app list could not be downloaded. Check the internet connection and try again.",
+        "retry": "Try again", "loading": "Loading apps…",
+        "empty": "No apps here.", "empty_installed": "You have not installed any app from the store yet.",
+        "empty_updates": "All your apps are up to date.",
+        "is_installed": "Installed", "has_update": "Update available", "in_system": "Comes with the system", "back": "Back",
+        "system_note": "This app comes with the system and is updated with it.",
+        "install": "Install", "update": "Update to {v}", "remove": "Remove", "run": "Run",
+        "installing": "Downloading… {p}", "verifying": "Verifying and installing…",
+        "done_install": "{n} is installed; you will find it in the application menu.", "done_remove": "{n} was removed.",
+        "fail": "Installation failed: {e}", "bad_sum": "The file does not match the release's checksum; it was deleted and not installed.",
+        "verified": "The file was verified with its SHA-256 checksum.", "unverified": "This release has no SHA-256 checksum, so the file could not be verified.",
+        "appimage_note": "Installed for you only, without administrator rights, in ~/Applications.",
+        "flatpak_note": "Installed with Flatpak, for you only.",
+        "pkg_note": "These packages are for other systems; GNUTUX OS is atomic and does not install deb or rpm packages directly.",
+        "pkg_note_other": "Download the package for your distribution (deb or rpm) and install it with its package manager.",
+        "no_linux_file": "The latest release has no Linux install file; see the project page.",
+        "open": "Open", "add_menu": "Add to the menu", "remove_menu": "Remove from the menu",
+        "menu_added": "{n} was added to the application menu.",
+        "scan": "Scan the code with your phone's camera to download the app, or copy the link.",
+        "copy_link": "Copy the link", "copied": "Link copied", "download": "Download",
+        "cli_hint": "A terminal tool; install instructions are on the project page.",
+        "source": "Source code", "page": "Project page",
+        "version": "Version {v}", "updated": "Updated {d}", "license": "License {l}",
+        "other_files": "Other files", "sections": "Sections",
+    },
+    "fr": {
+        "title": "Boutique GNUTUX", "sub": "Tous les projets libres GNUTUX",
+        "all": "Toutes les applications", "installed": "Installées", "updates": "Mises à jour",
+        "search": "Rechercher une application…", "refresh": "Actualiser la liste",
+        "p_all": "Tout", "desktop": "Linux", "android": "Android", "web": "Web", "cli": "Terminal",
+        "offline": "Pas de connexion internet ; affichage de la dernière liste enregistrée.",
+        "first_offline": "La liste des applications n'a pas pu être téléchargée. Vérifiez la connexion internet et réessayez.",
+        "retry": "Réessayer", "loading": "Chargement des applications…",
+        "empty": "Aucune application ici.", "empty_installed": "Vous n'avez encore installé aucune application de la boutique.",
+        "empty_updates": "Toutes vos applications sont à jour.",
+        "is_installed": "Installée", "has_update": "Mise à jour disponible", "in_system": "Fournie avec le système", "back": "Retour",
+        "system_note": "Cette application est fournie avec le système et mise à jour avec lui.",
+        "install": "Installer", "update": "Mettre à jour vers {v}", "remove": "Supprimer", "run": "Lancer",
+        "installing": "Téléchargement… {p}", "verifying": "Vérification et installation…",
+        "done_install": "{n} est installée ; elle est dans le menu des applications.", "done_remove": "{n} a été supprimée.",
+        "fail": "Échec de l'installation : {e}", "bad_sum": "Le fichier ne correspond pas à la somme de contrôle de la version ; il a été supprimé.",
+        "verified": "Le fichier a été vérifié avec sa somme SHA-256.", "unverified": "Cette version ne publie pas de somme SHA-256 : le fichier n'a pas pu être vérifié.",
+        "appimage_note": "Installée pour vous seul, sans droits d'administrateur, dans ~/Applications.",
+        "flatpak_note": "Installée avec Flatpak, pour vous seul.",
+        "pkg_note": "Ces paquets sont pour d'autres systèmes ; GNUTUX OS est atomique et n'installe pas directement les paquets deb ou rpm.",
+        "pkg_note_other": "Téléchargez le paquet de votre distribution (deb ou rpm) et installez-le avec son gestionnaire de paquets.",
+        "no_linux_file": "La dernière version n'a pas de fichier d'installation Linux ; voir la page du projet.",
+        "open": "Ouvrir", "add_menu": "Ajouter au menu", "remove_menu": "Retirer du menu",
+        "menu_added": "{n} a été ajoutée au menu des applications.",
+        "scan": "Scannez le code avec l'appareil photo du téléphone pour télécharger l'application, ou copiez le lien.",
+        "copy_link": "Copier le lien", "copied": "Lien copié", "download": "Télécharger",
+        "cli_hint": "Un outil en terminal ; les instructions d'installation sont sur la page du projet.",
+        "source": "Code source", "page": "Page du projet",
+        "version": "Version {v}", "updated": "Mise à jour {d}", "license": "Licence {l}",
+        "other_files": "Autres fichiers", "sections": "Rubriques",
+    },
+}
+
+CATEGORIES = [  # id, icon, ar, en, fr (same order and ids as tools/make-store.py)
+    ("islamic", "starred-symbolic", "إسلاميات وقرآن", "Islamic & Quran", "Islam et Coran"),
+    ("education", "accessories-dictionary-symbolic", "تعليم وأطفال", "Learning & kids", "Éducation et enfants"),
+    ("media", "multimedia-player-symbolic", "وسائط وتنزيل", "Media & downloads", "Médias et téléchargements"),
+    ("productivity", "applications-office-symbolic", "إنتاجية وأعمال", "Productivity & business", "Productivité et commerce"),
+    ("internet", "globe-symbolic", "إنترنت ومواقع", "Internet & websites", "Internet et sites"),
+    ("network", "network-wired-symbolic", "شبكات", "Networking", "Réseau"),
+    ("system", "emblem-system-symbolic", "أدوات النظام", "System tools", "Outils système"),
+    ("utilities", "applications-utilities-symbolic", "أدوات متنوعة", "Utilities", "Utilitaires"),
+]
+PLAT_ICONS = {"desktop": "computer-symbolic", "android": "phone-symbolic", "web": "globe-symbolic",
+              "cli": "utilities-terminal-symbolic"}
+MENU_CATS = {"islamic": "Education;", "education": "Education;", "media": "AudioVideo;", "productivity": "Office;",
+             "internet": "Network;", "network": "Network;", "system": "System;", "utilities": "Utility;"}
+
+CSS = """
+@define-color accent_bg_color #D9AA2A;
+@define-color accent_fg_color #120E05;
+@define-color accent_color #EED229;
+@define-color window_bg_color #0B0A07;
+@define-color view_bg_color #0E0D0A;
+@define-color card_bg_color rgba(30,28,22,0.55);
+.gnutux-bg {
+  background-image:
+    radial-gradient(circle at 75% 15%, rgba(217,170,42,0.20), transparent 50%),
+    radial-gradient(circle at 15% 95%, rgba(217,170,42,0.10), transparent 45%),
+    linear-gradient(160deg, #0D0B07, #000000 55%, #120E05);
+}
+.gnutux-sidebar { background: rgba(10,9,7,0.85); }
+.gnutux-sidebar:dir(ltr) { border-right: 1px solid rgba(217,170,42,0.25); }
+.gnutux-sidebar:dir(rtl) { border-left: 1px solid rgba(217,170,42,0.25); }
+.gnutux-sidebar row { border-radius: 10px; margin: 2px 8px; padding: 8px 12px; }
+.gnutux-sidebar row:selected { background: rgba(217,170,42,0.22); color: #FFF4D0; box-shadow: inset 0 0 0 1px rgba(238,210,41,0.55); }
+.glass {
+  background-color: rgba(30,28,22,0.55);
+  border: 1px solid rgba(217,170,42,0.32);
+  border-radius: 16px;
+  box-shadow: inset 0 1px rgba(255,240,200,0.07), 0 10px 28px rgba(0,0,0,0.45);
+}
+button.card { padding: 14px; }
+button.card:hover { border-color: #D9AA2A; background-color: rgba(48,42,28,0.65); }
+.gold-title { color: #EED229; font-weight: 800; font-size: 24pt; }
+.page-title { color: #EED229; font-weight: 800; font-size: 18pt; }
+.sec-title { color: #EED229; font-weight: 800; font-size: 13pt; }
+.app-name { font-weight: 700; font-size: 12.5pt; }
+.gnutux-sidebar row label { font-size: 11.5pt; }
+.muted { font-size: 11pt; }
+.muted { color: #A39C8A; }
+.edition-pill { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 800;
+                border-radius: 999px; padding: 2px 16px; margin-top: 2px; }
+.pill { color: #EED229; border: 1px solid rgba(217,170,42,0.40); border-radius: 999px; padding: 0 8px; font-size: 8.5pt; }
+.pill-on { background: #D9AA2A; color: #120E05; border-radius: 999px; padding: 0 8px; font-size: 8.5pt; font-weight: 700; }
+.pill-up { background: rgba(39,174,96,0.85); color: #04140A; border-radius: 999px; padding: 0 8px; font-size: 8.5pt; font-weight: 700; }
+.letter { background: radial-gradient(circle at 30% 25%, #EED229, #D9AA2A 60%, #8a6a12); color: #120E05;
+          font-weight: 800; border-radius: 16px; }
+.icon-box { border-radius: 16px; background: rgba(255,255,255,0.04); }
+.shot { border-radius: 12px; border: 1px solid rgba(217,170,42,0.30); background: #000; }
+.qr { border-radius: 12px; background: #F1E9D2; padding: 6px; }
+button.gold { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 700; border-radius: 10px; }
+button.gold:hover { background: linear-gradient(180deg, #F6E05A, #E0B437); }
+button.glass-btn { background: rgba(217,170,42,0.10); border: 1px solid rgba(217,170,42,0.45); color: #F1E9D2; border-radius: 10px; }
+button.glass-btn:hover { background: rgba(217,170,42,0.22); }
+button.glass-btn:checked { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 700; border-color: transparent; }
+button.danger { background: rgba(218,68,83,0.18); border: 1px solid rgba(218,68,83,0.6); color: #FFD9DC; border-radius: 10px; }
+progressbar trough { background: rgba(255,255,255,0.08); min-height: 6px; border-radius: 3px; }
+progressbar progress { background: #D9AA2A; min-height: 6px; border-radius: 3px; }
+"""
+
+
+def lang():
+    try:  # the language chosen in the welcome app wins
+        with open(WELCOME_STATE, encoding="utf-8") as f:
+            saved = json.load(f).get("ui_lang")
+        if saved in UI:
+            return saved
+    except (OSError, ValueError, AttributeError):
+        pass
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        for part in os.environ.get(var, "").split(":"):
+            if part[:2].lower() in UI:
+                return part[:2].lower()
+    return "en"
+
+
+L = lang()
+
+
+def edition():
+    """The installed GNUTUX OS edition (lite, standard, pro), or None outside GNUTUX OS."""
+    try:
+        with open("/usr/share/gnutux/edition", encoding="utf-8") as f:
+            val = f.read().strip()
+    except OSError:
+        return None
+    return val if val in ("lite", "pro") else "standard"
+
+
+EDITION = edition()
+EDITION_WORDS = {"ar": {"lite": "خفيف", "standard": "قياسي", "pro": "شامل"},
+                 "en": {"lite": "Lite", "standard": "Standard", "pro": "Pro"},
+                 "fr": {"lite": "Lite", "standard": "Standard", "pro": "Pro"}}
+
+
+def tr(key, **kw):
+    s = UI[L].get(key) or UI["en"][key]
+    return s.format(**kw) if kw else s
+
+
+def loc(d):
+    """Text from the catalog: Arabic or English (French uses English)."""
+    return d.get("ar" if L == "ar" else "en") or d.get("en") or ""
+
+
+def cat_name(c):
+    for cid, _i, ar, en, fr in CATEGORIES:
+        if cid == c:
+            return {"ar": ar, "en": en, "fr": fr}[L]
+    return c
+
+
+def label(text, css=None, wrap=True, xalign=0.0, lines=0):
+    lb = Gtk.Label(label=text, xalign=xalign, wrap=wrap, wrap_mode=Pango.WrapMode.WORD_CHAR)
+    if lines:
+        lb.set_lines(lines)
+        lb.set_ellipsize(Pango.EllipsizeMode.END)
+    for c in (css or "").split():
+        lb.add_css_class(c)
+    return lb
+
+
+def fit_size(width, height):
+    """Default window size that fits the screen with room for the panel."""
+    try:
+        mons = Gdk.Display.get_default().get_monitors()
+        geo = mons.get_item(0).get_geometry() if mons.get_n_items() else None
+    except (AttributeError, TypeError):
+        geo = None
+    if geo:
+        width = min(width, max(640, geo.width - 80))
+        height = min(height, max(480, geo.height - 130))
+    return width, height
+
+
+# Menu entries of GNUTUX apps whose name differs from their store id.
+SYSTEM_IDS = {"GT-MISHKATKIDS": ["tilmithi"], "GMD": ["gmd-gui"], "GT-STACER": ["gt-stacer"],
+              "GT-SALAT": ["gt-salat"], "GT-IpNet": ["gt-ipnet"], "GT-MARKDAWIN": ["gt-markdawin"]}
+
+
+def fetch(url, timeout=30):
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "gnutux-store"}),
+                                  timeout=timeout)
+
+
+class GitHub:
+    """What GitHub has newer than the published catalog, through its public API
+    and without a token: one request for the list of projects, one for the
+    releases of each project that changed. GitHub allows 60 requests an hour
+    that way, so answers are kept for 10 minutes; when it refuses or there is no
+    connection, the catalog stays as published. Same rules as web/store.js."""
+    FILE = os.path.join(CACHE, "github.json")
+
+    def __init__(self):
+        self.saved, self.lock = read_json(self.FILE, {}), threading.Lock()
+
+    def ask(self, path, stamp=""):
+        old = self.saved.get(path)
+        if old and (old["s"] == stamp if stamp else 0 <= time.time() - old["t"] < LIVE_KEEP):
+            return old["d"]
+        req = urllib.request.Request(API + path, headers={"User-Agent": "gnutux-store",
+                                                          "Accept": "application/vnd.github+json"})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                data = json.loads(r.read(20_000_000).decode("utf-8"))
+            if not isinstance(data, list):
+                return None
+        except (OSError, ValueError, http.client.HTTPException):
+            return None
+        data = [self.slim(x) for x in data]
+        with self.lock:
+            self.saved[path] = {"t": time.time(), "s": stamp, "d": data}
+            write_json(self.FILE, self.saved)
+        return data
+
+    @staticmethod
+    def slim(x):
+        if "full_name" in x:
+            topics = x.get("topics") or []
+            return {"name": x["name"], "pushed": x.get("pushed_at") or "", "desc": x.get("description") or "",
+                    "hide": bool(x.get("archived") or x.get("private") or "gnutux-hide" in topics),
+                    "fork": bool(x.get("fork")) and "gnutux-store" not in topics, "url": x["html_url"],
+                    "home": x.get("homepage") or "", "pages": bool(x.get("has_pages")), "lang": x.get("language") or "",
+                    "topics": " ".join(topics), "license": (x.get("license") or {}).get("spdx_id") or ""}
+        return {"tag": x.get("tag_name") or "", "draft": bool(x.get("draft")), "at": x.get("published_at") or "",
+                "assets": [{"name": f["name"], "size": f["size"], "url": f["browser_download_url"],
+                            "sha": (f.get("digest") or "").removeprefix("sha256:")} for f in x.get("assets", [])]}
+
+    @staticmethod
+    def files(rel, kinds):
+        out = []
+        for f in rel["assets"]:
+            for suffix, kind, plat in kinds:
+                if f["name"].lower().endswith(suffix):
+                    m = re.search(r"arm64-v8a|armeabi-v7a|aarch64|arm64|armv7l|armv7|armhf|x86_64|amd64|i386|x86|universal",
+                                  f["name"], re.I)
+                    out.append({"kind": kind, "platform": plat, "name": f["name"], "url": f["url"], "size": f["size"],
+                                "sha256": f["sha"], "arch": m.group(0) if m else ""})
+                    break
+
+        def test(a):
+            return bool(re.search("debug|unsigned", a["name"], re.I))
+        return [a for a in out if not test(a) or not any(b["kind"] == a["kind"] and not test(b) for b in out)]
+
+    def releases(self, a, kinds, stamp=""):
+        """Bring one app to its newest release; True when something changed."""
+        rels = [r for r in self.ask(f"repos/{OWNER}/{a['id']}/releases?per_page=20", stamp) or [] if not r["draft"]]
+        if not rels or not kinds:
+            return False
+        rel = max(rels, key=lambda r: r["at"])
+        now, old = self.files(rel, kinds), a.get("assets", [])
+        if rel["tag"] == a.get("version") and {(x["url"], x["size"]) for x in now} == {(x["url"], x["size"]) for x in old}:
+            return False
+        for x in now:  # checksums published in a separate file are only in the catalog
+            x["sha256"] = x["sha256"] or next((o["sha256"] for o in old if (o["url"], o["size"]) == (x["url"], x["size"])), "")
+        if [x["url"] for x in now if x["kind"] == "apk"][:1] != [x["url"] for x in old if x["kind"] == "apk"][:1]:
+            a["qr"] = None  # the code drawn for the old file
+        a.update(version=rel["tag"], released=rel["at"][:10], assets=now)
+        a["platforms"] = list(a.get("platforms", [])) + [p for p in dict.fromkeys(x["platform"] for x in now)
+                                                           if p and p not in a.get("platforms", [])]
+        return True
+
+    def merge(self, data):
+        """The catalog with GitHub's news in it; None when there is none."""
+        repos, rules = self.ask(f"users/{OWNER}/repos?per_page=100&type=owner&sort=pushed"), data.get("rules") or {}
+        if not repos or not rules:
+            return None
+        kinds, apps = rules.get("kinds", []), {a["id"]: a for a in data["apps"]}
+        seen, changed, work = {r["name"]: r for r in repos}, False, []
+        for aid in list(apps):  # deleted, private or hidden since (only when the list is complete)
+            if seen[aid]["hide"] if aid in seen else len(repos) < 100:
+                del apps[aid]
+                changed = True
+        for r in repos:
+            a = apps.get(r["name"])
+            if r["hide"] or not SAFE_ID.match(r["name"]):
+                continue
+            if a and r["pushed"] > (a.get("pushed") or a.get("updated", "")):
+                work.append((r, a))
+            elif not a and not r["fork"] and r["name"] not in data.get("skipped", []):
+                work.append((r, None))
+        for r, a in work[:LIVE_MOST]:
+            if a:
+                a["updated"] = r["pushed"][:10]
+                changed = self.releases(a, kinds, r["pushed"]) or changed
+                continue
+            text = f"{r['name']} {r['desc']} {r['topics']}"
+            two, arabic = r["desc"].split(" / "), re.compile("[\u0600-\u06FF]")
+            both = len(two) == 2 and arabic.search(two[0]) and not arabic.search(two[1])
+            home = r["home"] if r["home"].startswith("https://") else \
+                f"https://{OWNER.lower()}.github.io/{r['name']}/" if r["pages"] else ""
+            a = {"id": r["name"], "name": {"ar": r["name"], "en": r["name"]},
+                 "desc": {"ar": two[0] if both else r["desc"], "en": two[1] if both else r["desc"]},
+                 "category": next((c for c, rx in rules.get("keywords", []) if re.search(rx, text, re.I)), "utilities"),
+                 "platforms": [], "repo": r["url"], "web": "", "page": home, "icon": None, "shots": [], "qr": None,
+                 "version": "", "released": "", "updated": r["pushed"][:10], "pushed": r["pushed"],
+                 "license": r["license"], "fork": False, "assets": []}
+            self.releases(a, kinds, r["pushed"])
+            if not a["platforms"]:
+                if home:
+                    a.update(platforms=["web"], web=home, page="")
+                elif r["lang"] == "Shell":
+                    a["platforms"] = ["cli"]
+            apps[a["id"]] = a
+            changed = True
+        if not changed:
+            return None
+        return {**data, "apps": sorted(apps.values(), key=lambda a: a.get("updated", ""), reverse=True)}
+
+
+def human(n):
+    return f"{n / 1048576:.0f} MB" if n >= 104857600 else f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{max(1, n // 1024)} KB"
+
+
+def write_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def read_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def desktop_quote(arg):
+    """Quote one argument of a .desktop Exec= line (Desktop Entry spec)."""
+    for ch in ("\\", '"', "`", "$"):
+        arg = arg.replace(ch, "\\" + ch)
+    return f'"{arg}"'
+
+
+def texture(path):
+    try:
+        return Gdk.Texture.new_from_filename(path)
+    except GLib.Error:
+        pass
+    try:  # no WebP loader for GdkPixbuf: convert once, if Pillow is there
+        from PIL import Image
+        png = path + ".png"
+        if not os.path.exists(png):
+            Image.open(path).save(png)
+        return Gdk.Texture.new_from_filename(png)
+    except Exception:  # noqa: BLE001 - a picture that cannot load is just not shown
+        return None
+
+
+class Media:
+    """Pictures of the catalog, downloaded once into the cache."""
+
+    def __init__(self):
+        self.tex, self.waiting, self.lock = {}, {}, threading.Lock()
+
+    def path(self, rel):
+        return os.path.join(CACHE, rel)
+
+    def want(self, rel, cb, fail=None):
+        if not rel or not SAFE_MEDIA.match(rel):
+            if fail:
+                fail()
+            return
+        if rel in self.tex:
+            if self.tex[rel]:
+                cb(self.tex[rel])
+            elif fail:
+                fail()
+            return
+        with self.lock:
+            if rel in self.waiting:
+                self.waiting[rel].append((cb, fail))
+                return
+            self.waiting[rel] = [(cb, fail)]
+        threading.Thread(target=self._get, args=(rel,), daemon=True).start()
+
+    def _get(self, rel):
+        p = self.path(rel)
+        if not os.path.exists(p):
+            try:
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with fetch(SITE + rel) as r:
+                    data = r.read(10_000_000)
+                with open(p + ".part", "wb") as f:
+                    f.write(data)
+                os.replace(p + ".part", p)
+            except OSError:
+                p = None
+        GLib.idle_add(self._done, rel, p)
+
+    def _done(self, rel, p):
+        t = texture(p) if p else None
+        if p:  # a failed download may be retried later
+            self.tex[rel] = t
+        with self.lock:
+            cbs = self.waiting.pop(rel, [])
+        for cb, fail in cbs:
+            if t:
+                cb(t)
+            elif fail:
+                fail()
+        return False
+
+
+class Store(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
+        self.catalog = read_json(os.path.join(CACHE, "catalog.json"), {})
+        self.installed = read_json(INSTALLED, {})
+        self.media = Media()
+        self.github = GitHub()
+        self.win = None
+        self.list = "all"
+        self.plat = "all"
+        self.query = ""
+        self.busy = {}  # app id -> running operation
+        self.detail = None  # (app id, refresh function) of the open app page
+        self._system = {}  # app id -> menu entry of the copy that came with the system
+        self.start_app = None
+
+    # ---- data --------------------------------------------------------------
+    def apps(self):
+        return [a for a in self.catalog.get("apps", []) if SAFE_ID.match(a.get("id", ""))]
+
+    def app(self, aid):
+        return next((a for a in self.apps() if a["id"] == aid), None)
+
+    def system_entry(self, a):
+        """Path of the menu entry of an app that came with the system (RPM in the
+        image, or installed by other means), or "" when there is none."""
+        aid = a["id"]
+        if aid not in self._system:
+            found = ""
+            if aid == "GNUTUX-OS":
+                found = "os" if EDITION else ""
+            else:
+                names = [aid, aid.lower(), aid.lower().replace("_", "-")] + SYSTEM_IDS.get(aid, [])
+                dirs = ["/usr/share/applications", "/usr/local/share/applications",
+                        "/var/lib/flatpak/exports/share/applications",
+                        os.path.join(GLib.get_user_data_dir(), "flatpak/exports/share/applications")]
+                for n in dict.fromkeys(names):
+                    for d in dirs:
+                        path = os.path.join(d, n + ".desktop")
+                        if os.path.exists(path):
+                            found = path
+                            break
+                    if found:
+                        break
+            self._system[aid] = found
+        return self._system[aid]
+
+    def state(self, a):
+        """'' | 'installed' | 'update' | 'system'"""
+        rec = self.installed.get(a["id"])
+        if not rec and self.system_entry(a):
+            return "system"
+        if not rec or rec.get("type") == "web":
+            return ""
+        return "update" if a.get("version") and rec.get("version") != a["version"] and self.linux_asset(a) else "installed"
+
+    def linux_asset(self, a):
+        def ok(x):
+            return x["url"].startswith(ALLOWED) and not re.search(r"aarch64|arm64|armhf|armv7|i386|i686", x["name"], re.I)
+        for kind in ("appimage", "flatpak"):
+            for x in a.get("assets", []):
+                if x["kind"] == kind and ok(x) and (kind != "flatpak" or x["name"].endswith(".flatpak")):
+                    return x
+        return None
+
+    def refresh_catalog(self, *_a):
+        self.set_loading(True)
+
+        def work():
+            try:
+                with fetch(SITE + "catalog.json") as r:
+                    data = json.loads(r.read(20_000_000).decode("utf-8"))
+                if not isinstance(data.get("apps"), list):
+                    raise ValueError("bad catalog")
+                write_json(os.path.join(CACHE, "catalog.json"), data)
+                GLib.idle_add(self.catalog_ready, data, True)
+                news = self.github.merge(copy.deepcopy(data))
+                if news:
+                    GLib.idle_add(self.catalog_ready, news, True)
+            except (OSError, ValueError) as ex:
+                print("gnutux-store: catalog:", ex, file=sys.stderr)
+                GLib.idle_add(self.catalog_ready, None, False)
+        threading.Thread(target=work, daemon=True).start()
+
+    def catalog_ready(self, data, ok):
+        self.set_loading(False)
+        if data:
+            self.catalog = data
+        self.banner.set_revealed(not ok and bool(self.apps()))
+        self.update_counts()
+        self.render()
+        if self.start_app and self.app(self.start_app):
+            self.show_app(self.start_app)
+            self.start_app = None
+        return False
+
+    def set_loading(self, on):
+        self.refresh_btn.set_sensitive(not on)
+        if on and not self.apps():
+            self.set_body(self.placeholder(tr("loading"), spinner=True))
+
+    # ---- start ---------------------------------------------------------------
+    def do_command_line(self, cmdline):
+        args = cmdline.get_arguments()
+        for i, a in enumerate(args[:-1]):
+            if a == "--app":
+                self.start_app = args[i + 1]
+            if a == "--page" and args[i + 1] in ("all", "installed", "updates"):
+                self.list = args[i + 1]
+        if self.win:
+            self.win.present()
+            if self.start_app and self.app(self.start_app):
+                self.show_app(self.start_app)
+                self.start_app = None
+            return 0
+        self.build()
+        if self.apps():
+            self.render()
+            if self.start_app and self.app(self.start_app):
+                self.show_app(self.start_app)
+                self.start_app = None
+        self.refresh_catalog()
+        return 0
+
+    def build(self):
+        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        Gtk.Widget.set_default_direction(Gtk.TextDirection.RTL if L == "ar" else Gtk.TextDirection.LTR)
+        provider = Gtk.CssProvider()
+        provider.load_from_string(CSS) if hasattr(provider, "load_from_string") else provider.load_from_data(CSS.encode())
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+        if os.environ.get("GNUTUX_ICONS"):  # previews from the source tree
+            Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(os.environ["GNUTUX_ICONS"])
+        w, h = fit_size(1120, 740)
+        self.win = Adw.ApplicationWindow(application=self, title=tr("title"), icon_name="org.gnutux.Store",
+                                         default_width=w, default_height=h)
+        self.win.add_css_class("gnutux-bg")
+
+        # sidebar: lists and categories
+        side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, width_request=250)
+        side.add_css_class("gnutux-sidebar")
+        # the GNUTUX OS logo, as in the welcome app (the bag is the store's menu icon)
+        logo = Gtk.Image.new_from_icon_name("gnutux-os" if EDITION else "org.gnutux.Store")
+        logo.set_pixel_size(72)
+        logo.set_margin_top(22)
+        side.append(logo)
+        side.append(label(tr("title"), "page-title", xalign=0.5))
+        if EDITION:  # the edition (Lite / Standard / Pro) under the name and logo
+            words = EDITION_WORDS.get(L, EDITION_WORDS["en"])
+            pill = label(f"GNUTUX OS · {words[EDITION]}", "edition-pill", xalign=0.5)
+            pill.set_halign(Gtk.Align.CENTER)
+            side.append(pill)
+        side.append(label(tr("sub"), "muted", xalign=0.5))
+        side.append(Gtk.Box(height_request=8))
+        self.side_keys = ["all", "installed", "updates"] + [c[0] for c in CATEGORIES]
+        self.side = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
+        self.side.add_css_class("navigation-sidebar")
+        self.counts = {}
+        rows = [("all", "view-app-grid-symbolic", tr("all")), ("installed", "object-select-symbolic", tr("installed")),
+                ("updates", "system-software-update-symbolic", tr("updates"))]
+        rows += [(cid, icon, cat_name(cid)) for cid, icon, *_ in CATEGORIES]
+        for key, icon, text in rows:
+            box = Gtk.Box(spacing=10)
+            box.append(Gtk.Image.new_from_icon_name(icon))
+            box.append(label(text, wrap=False))
+            n = label("", "muted", wrap=False, xalign=1.0)
+            n.set_hexpand(True)
+            box.append(n)
+            self.counts[key] = n
+            self.side.append(box)
+            if key == "updates":
+                head = label(tr("sections"), "muted", wrap=False)
+                head.set_margin_top(10)
+                self.side.append(Gtk.ListBoxRow(child=head, selectable=False, activatable=False))
+        self.side.connect("row-selected", self.on_side)
+        sw = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER, child=self.side)
+        side.append(sw)
+
+        # header: search, platforms, refresh
+        header = Adw.HeaderBar(show_title=False)
+        self.search = Gtk.SearchEntry(placeholder_text=tr("search"), width_request=320)
+        self.search.connect("search-changed", self.on_search)
+        # back from an app page to the list (the header is outside the pages,
+        # so the navigation view's own back button does not show)
+        self.back_btn = Gtk.Button(icon_name="go-previous-symbolic", tooltip_text=tr("back"), visible=False)
+        self.back_btn.add_css_class("gold")
+        self.back_btn.connect("clicked", lambda *_a: self.nav.pop_to_tag("browse"))
+        header.pack_start(self.back_btn)
+        header.pack_start(self.search)
+        self.refresh_btn = Gtk.Button(icon_name="view-refresh-symbolic", tooltip_text=tr("refresh"))
+        self.refresh_btn.connect("clicked", self.refresh_catalog)
+        header.pack_end(self.refresh_btn)
+
+        self.plat_btns = {}
+        plats = Gtk.Box(spacing=8, margin_start=24, margin_end=24, margin_top=6, margin_bottom=6)
+        group = None
+        for key in ("all", "desktop", "android", "web", "cli"):
+            b = Gtk.ToggleButton()
+            inner = Gtk.Box(spacing=6)
+            if key != "all":
+                inner.append(Gtk.Image.new_from_icon_name(PLAT_ICONS[key]))
+            inner.append(Gtk.Label(label=tr("p_all") if key == "all" else tr(key)))
+            b.set_child(inner)
+            b.add_css_class("glass-btn")
+            if group:
+                b.set_group(group)
+            group = group or b
+            b.set_active(key == "all")
+            b.connect("toggled", self.on_plat, key)
+            self.plat_btns[key] = b
+            plats.append(b)
+
+        self.banner = Adw.Banner(title=tr("offline"))
+        self.body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True)
+        browse = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        browse.append(self.banner)
+        browse.append(plats)
+        browse.append(self.body)
+        self.nav = Adw.NavigationView()
+        self.nav.add(Adw.NavigationPage(child=browse, title=tr("title"), tag="browse"))
+        self.nav.connect("popped", lambda *_a: (setattr(self, "detail", None), self.back_btn.set_visible(False)))
+        self.nav.connect("pushed", lambda *_a: self.back_btn.set_visible(True))
+        esc = Gtk.ShortcutController()
+        for key in ("Escape", "<Alt>Left"):
+            esc.add_shortcut(Gtk.Shortcut(trigger=Gtk.ShortcutTrigger.parse_string(key),
+                                          action=Gtk.CallbackAction.new(self.go_back)))
+        self.nav.add_controller(esc)
+
+        self.toasts = Adw.ToastOverlay(child=self.nav)
+        content = Adw.ToolbarView()
+        content.add_top_bar(header)
+        content.set_content(self.toasts)
+        root = Gtk.Box()
+        root.append(side)
+        root.append(content)
+        self.win.set_content(root)
+        idx = {"all": 0, "installed": 1, "updates": 2}.get(self.list, 0)
+        self.side.select_row(self.side.get_row_at_index(idx))
+        self.win.present()
+
+    def go_back(self, *_a):
+        if self.detail:
+            self.nav.pop_to_tag("browse")
+            return True
+        return False
+
+    # ---- browsing ------------------------------------------------------------
+    def on_side(self, _lb, row):
+        if not row:
+            return
+        i = row.get_index()
+        keys = ["all", "installed", "updates", None] + [c[0] for c in CATEGORIES]
+        self.list = keys[i] if i < len(keys) and keys[i] else "all"
+        if self.detail:
+            self.nav.pop_to_tag("browse")
+        self.render()
+
+    def on_plat(self, btn, key):
+        if btn.get_active():
+            self.plat = key
+            self.render()
+
+    def on_search(self, entry):
+        self.query = entry.get_text().strip().lower()
+        if self.detail:
+            self.nav.pop_to_tag("browse")
+        self.render()
+
+    def visible(self):
+        out = []
+        for a in self.apps():
+            if self.list == "installed" and not self.state(a) and a["id"] not in self.installed:
+                continue
+            if self.list == "updates" and self.state(a) != "update":
+                continue
+            if self.list not in ("all", "installed", "updates") and a.get("category") != self.list:
+                continue
+            if self.plat != "all" and self.plat not in a.get("platforms", []):
+                continue
+            if self.query:
+                hay = " ".join([a["id"], *a.get("name", {}).values(), *a.get("desc", {}).values()]).lower()
+                if not all(w in hay for w in self.query.split()):
+                    continue
+            out.append(a)
+        return out
+
+    def update_counts(self):
+        apps = self.apps()
+        n = {"all": len(apps), "installed": sum(1 for a in apps if a["id"] in self.installed or self.state(a)),
+             "updates": sum(1 for a in apps if self.state(a) == "update")}
+        for cid, *_ in CATEGORIES:
+            n[cid] = sum(1 for a in apps if a.get("category") == cid)
+        for k, lb in self.counts.items():
+            lb.set_text(str(n.get(k, "")) if n.get(k) else "")
+
+    def set_body(self, w):
+        while (c := self.body.get_first_child()):
+            self.body.remove(c)
+        self.body.append(w)
+
+    def placeholder(self, text, spinner=False, retry=False):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, valign=Gtk.Align.CENTER, vexpand=True)
+        if spinner:
+            sp = Adw.Spinner(width_request=32, height_request=32) if hasattr(Adw, "Spinner") \
+                else Gtk.Spinner(spinning=True, width_request=32, height_request=32)
+            box.append(sp)
+        box.append(label(text, "muted", xalign=0.5))
+        if retry:
+            b = Gtk.Button(label=tr("retry"), halign=Gtk.Align.CENTER)
+            b.add_css_class("gold")
+            b.connect("clicked", self.refresh_catalog)
+            box.append(b)
+        return box
+
+    def render(self):
+        if not self.win:
+            return
+        if not self.apps():
+            self.set_body(self.placeholder(tr("first_offline"), retry=True))
+            return
+        items = self.visible()
+        if not items:
+            msg = {"installed": tr("empty_installed"), "updates": tr("empty_updates")}.get(self.list, tr("empty"))
+            self.set_body(self.placeholder(msg))
+            return
+        col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=24, margin_end=24,
+                      margin_bottom=24)
+        groups = [(cid, cat_name(cid)) for cid, *_ in CATEGORIES] if self.list == "all" else [(None, None)]
+        for cid, title in groups:
+            sub = [a for a in items if cid is None or a.get("category") == cid]
+            if not sub:
+                continue
+            if title:
+                col.append(label(f"{title}  ·  {len(sub)}", "sec-title"))
+            flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True, max_children_per_line=3,
+                               min_children_per_line=1, column_spacing=12, row_spacing=12, margin_bottom=14)
+            for a in sub:
+                flow.append(self.card(a))
+            col.append(flow)
+        self.set_body(Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER, child=col))
+
+    def icon_widget(self, a, size):
+        frame = Gtk.Box(width_request=size, height_request=size, valign=Gtk.Align.START, halign=Gtk.Align.CENTER,
+                        hexpand=False, vexpand=False, overflow=Gtk.Overflow.HIDDEN)
+        frame.add_css_class("icon-box")
+        name = loc(a.get("name", {})) or a["id"]
+        letter = re.sub(r"^(GT[-_ ]|gt[-_])", "", a.get("name", {}).get("en") or a["id"])[:1].upper()
+        lb = Gtk.Label(label=letter, width_request=size, height_request=size)
+        lb.add_css_class("letter")
+        lb.set_markup(f'<span size="{int(size * 0.45)}pt">{GLib.markup_escape_text(letter)}</span>')
+        frame.append(lb)
+        frame.set_tooltip_text(name)
+
+        def got(tex):
+            img = Gtk.Image.new_from_paintable(tex)  # natural size = pixel size, not the picture's
+            img.set_pixel_size(size)
+            frame.remove(frame.get_first_child())
+            frame.append(img)
+        self.media.want(a.get("icon"), got)
+        return frame
+
+    def pills(self, a, with_state=True):
+        box = Gtk.Box(spacing=6)
+        if with_state:
+            st = self.state(a)
+            if st:
+                text = {"update": tr("has_update"), "system": tr("in_system")}.get(st, tr("is_installed"))
+                box.append(label(text, "pill-up" if st == "update" else "pill-on", wrap=False))
+        for p in a.get("platforms", []):
+            if p in PLAT_ICONS:
+                box.append(label(tr(p), "pill", wrap=False))
+        return box
+
+    def card(self, a):
+        btn = Gtk.Button()
+        btn.add_css_class("glass")
+        btn.add_css_class("card")
+        row = Gtk.Box(spacing=14)
+        row.append(self.icon_widget(a, 60))
+        txt = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, hexpand=True)
+        nm = label(loc(a.get("name", {})) or a["id"], "app-name", lines=1)
+        nm.set_max_width_chars(26)
+        txt.append(nm)
+        d = label(loc(a.get("desc", {})), "muted", lines=2)
+        d.set_width_chars(22)
+        d.set_max_width_chars(30)
+        txt.append(d)
+        txt.append(self.pills(a))
+        row.append(txt)
+        btn.set_child(row)
+        btn.connect("clicked", lambda *_x: self.show_app(a["id"]))
+        return btn
+
+    # ---- app page ------------------------------------------------------------
+    def show_app(self, aid):
+        a = self.app(aid)
+        if not a:
+            return
+        if self.detail:
+            self.nav.pop_to_tag("browse")
+        holder = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+        def fill():
+            while (c := holder.get_first_child()):
+                holder.remove(c)
+            holder.append(self.app_page(self.app(aid) or a))
+        fill()
+        page = Adw.NavigationPage(child=Gtk.ScrolledWindow(child=holder, hscrollbar_policy=Gtk.PolicyType.NEVER),
+                                  title=loc(a.get("name", {})) or aid)
+        self.detail = (aid, fill)
+        self.nav.push(page)
+
+        def check():  # this app's newest release, straight from GitHub
+            fresh = copy.deepcopy(a)
+            if self.github.releases(fresh, (self.catalog.get("rules") or {}).get("kinds", [])):
+                GLib.idle_add(got, fresh)
+
+        def got(fresh):
+            self.catalog["apps"] = [fresh if x["id"] == aid else x for x in self.catalog.get("apps", [])]
+            if aid not in self.busy:
+                self.refresh_detail()
+            return False
+        threading.Thread(target=check, daemon=True).start()
+
+    def refresh_detail(self):
+        if self.detail:
+            self.detail[1]()
+        self.update_counts()
+        self.render()
+
+    def app_page(self, a):
+        col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, margin_start=28, margin_end=28,
+                      margin_top=10, margin_bottom=28)
+        head = Gtk.Box(spacing=18)
+        head.append(self.icon_widget(a, 96))
+        hv = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, valign=Gtk.Align.CENTER, hexpand=True)
+        hv.append(label(loc(a.get("name", {})) or a["id"], "page-title"))
+        meta = []
+        if a.get("version"):
+            meta.append(tr("version", v=a["version"]))
+        if a.get("updated"):
+            meta.append(tr("updated", d=a["updated"]))
+        if a.get("license") and a["license"] != "NOASSERTION":
+            meta.append(tr("license", l=a["license"]))
+        hv.append(label("  ·  ".join(meta), "muted"))
+        hv.append(self.pills(a))
+        head.append(hv)
+        col.append(head)
+
+        if a.get("shots"):
+            gal = Gtk.Box(spacing=12)
+            for rel in a["shots"]:
+                ph = Gtk.Box(width_request=170, height_request=300)
+                gal.append(ph)
+
+                def got(tex, ph=ph):
+                    h = 300
+                    w = max(1, int(h * tex.get_width() / max(1, tex.get_height())))
+                    pic = Gtk.Picture(paintable=tex, content_fit=Gtk.ContentFit.CONTAIN, can_shrink=True,
+                                      width_request=min(w, 620), height_request=h)
+                    pic.add_css_class("shot")
+                    ph.set_size_request(-1, -1)
+                    ph.append(pic)
+                self.media.want(rel, got)
+            gsw = Gtk.ScrolledWindow(child=gal, vscrollbar_policy=Gtk.PolicyType.NEVER, height_request=316)
+            col.append(gsw)
+
+        col.append(label(loc(a.get("desc", {}))))
+        for p in a.get("platforms", []):
+            sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+            sec.add_css_class("glass")
+            for m in ("start", "end", "top", "bottom"):
+                getattr(sec, f"set_margin_{m}")(0)
+            inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin_start=18, margin_end=18,
+                            margin_top=14, margin_bottom=16)
+            t = Gtk.Box(spacing=8)
+            t.append(Gtk.Image.new_from_icon_name(PLAT_ICONS.get(p, "application-x-executable-symbolic")))
+            t.append(label(tr(p), "sec-title", wrap=False))
+            inner.append(t)
+            {"desktop": self.sec_linux, "android": self.sec_android, "web": self.sec_web,
+             "cli": self.sec_cli}.get(p, lambda *_x: None)(a, inner)
+            sec.append(inner)
+            col.append(sec)
+
+        links = Gtk.Box(spacing=10)
+        for key, url in (("source", a.get("repo")), ("page", a.get("page"))):
+            if url and url.startswith("https://"):
+                b = Gtk.Button(label=tr(key))
+                b.add_css_class("glass-btn")
+                b.connect("clicked", lambda _b, u=url: self.open_uri(u))
+                links.append(b)
+        col.append(links)
+        return col
+
+    def buttons(self, *specs):
+        box = Gtk.Box(spacing=10)
+        for text, css, cb in specs:
+            b = Gtk.Button(label=text)
+            b.add_css_class(css)
+            b.connect("clicked", lambda _b, f=cb: f())
+            box.append(b)
+        return box
+
+    def sec_linux(self, a, box):
+        asset = self.linux_asset(a)
+        rec = self.installed.get(a["id"])
+        if not rec and self.system_entry(a):
+            if self.system_entry(a) != "os":
+                box.append(self.buttons((tr("run"), "gold", lambda: self.launch_system(a))))
+            box.append(label(tr("system_note"), "muted"))
+            return
+        if a["id"] in self.busy:
+            st = self.busy[a["id"]]
+            for w in (st["label"], st["bar"]):
+                if w.get_parent():
+                    w.get_parent().remove(w)
+                box.append(w)
+        elif asset or (rec and rec.get("type") in ("appimage", "flatpak")):
+            specs = []
+            if rec and rec.get("type") in ("appimage", "flatpak"):
+                if asset and self.state(a) == "update":
+                    specs.append((tr("update", v=a["version"]), "gold", lambda: self.install(a, asset)))
+                specs.append((tr("run"), "gold" if self.state(a) != "update" else "glass-btn", lambda: self.launch_app(a)))
+                specs.append((tr("remove"), "danger", lambda: self.remove(a)))
+            else:
+                specs.append((f'{tr("install")} · {human(asset["size"])}', "gold", lambda: self.install(a, asset)))
+            box.append(self.buttons(*specs))
+            kind = (rec or {}).get("type") or asset["kind"]
+            box.append(label(tr("appimage_note") if kind == "appimage" else tr("flatpak_note"), "muted"))
+            if asset and not asset.get("sha256"):
+                box.append(label(tr("unverified"), "muted"))
+        else:
+            box.append(label(tr("no_linux_file"), "muted"))
+        others = [x for x in a.get("assets", []) if x.get("platform") == "desktop" and x is not asset
+                  and x["url"].startswith(ALLOWED)]
+        if others:
+            exp = Gtk.Expander(label=tr("other_files"))
+            ob = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_top=8)
+            ob.append(label(tr("pkg_note" if EDITION else "pkg_note_other"), "muted"))
+            for x in others:
+                b = Gtk.Button(label=f'{tr("download")} {x["name"]} · {human(x["size"])}', halign=Gtk.Align.START)
+                b.add_css_class("glass-btn")
+                b.connect("clicked", lambda _b, u=x["url"]: self.open_uri(u))
+                ob.append(b)
+            exp.set_child(ob)
+            box.append(exp)
+
+    def sec_android(self, a, box):
+        apk = next((x for x in a.get("assets", []) if x["kind"] == "apk" and x["url"].startswith(ALLOWED)), None)
+        if not apk:
+            if a.get("page"):
+                box.append(self.buttons((tr("page"), "glass-btn", lambda: self.open_uri(a["page"]))))
+            return
+        row = Gtk.Box(spacing=18)
+        if a.get("qr"):
+            qr = Gtk.Box(width_request=150, height_request=150)
+            qr.add_css_class("qr")
+            row.append(qr)
+
+            def got(tex):
+                qr.append(Gtk.Picture(paintable=tex, content_fit=Gtk.ContentFit.CONTAIN, width_request=138,
+                                      height_request=138))
+            self.media.want(a["qr"], got)
+        right = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.CENTER)
+        right.append(label(tr("scan"), "muted"))
+        right.append(self.buttons((tr("copy_link"), "gold", lambda: self.copy(apk["url"])),
+                                  (f'{tr("download")} APK · {human(apk["size"])}', "glass-btn",
+                                   lambda: self.open_uri(apk["url"]))))
+        row.append(right)
+        box.append(row)
+
+    def sec_web(self, a, box):
+        url = a.get("web")
+        if not url or not url.startswith("https://"):
+            return
+        rec = self.installed.get(a["id"])
+        specs = [(tr("open"), "gold", lambda: self.open_uri(url))]
+        if rec and rec.get("type") == "web":
+            specs.append((tr("remove_menu"), "glass-btn", lambda: self.remove(a)))
+        elif not rec:
+            specs.append((tr("add_menu"), "glass-btn", lambda: self.add_web(a)))
+        box.append(self.buttons(*specs))
+
+    def sec_cli(self, a, box):
+        box.append(label(tr("cli_hint"), "muted"))
+        if a.get("repo"):
+            box.append(self.buttons((tr("page"), "glass-btn", lambda: self.open_uri(a["repo"] + "#readme"))))
+
+    # ---- actions -------------------------------------------------------------
+    def toast(self, text):
+        self.toasts.add_toast(Adw.Toast(title=text, timeout=4))
+
+    def open_uri(self, uri):
+        try:
+            Gio.AppInfo.launch_default_for_uri(uri, None)
+        except GLib.Error as ex:
+            self.toast(str(ex.message))
+
+    def copy(self, text):
+        self.win.get_clipboard().set(text)
+        self.toast(tr("copied"))
+
+    def save_icon(self, a, cb):
+        """Menu icon: the store's picture as PNG; falls back to the GNUTUX logo."""
+        path = os.path.join(ICON_DIR, a["id"] + ".png")
+
+        def got(tex):
+            try:
+                os.makedirs(ICON_DIR, exist_ok=True)
+                tex.save_to_png(path)
+                cb(path)
+            except GLib.Error:
+                cb("gnutux-os")
+        self.media.want(a.get("icon"), got, lambda: cb("gnutux-os"))
+
+    def write_desktop(self, a, exec_line, icon):
+        os.makedirs(DESKTOP_DIR, exist_ok=True)
+        path = os.path.join(DESKTOP_DIR, f"org.gnutux.store.{a['id']}.desktop")
+        names, descs = a.get("name", {}), a.get("desc", {})
+
+        def clean(s):
+            return " ".join(str(s).split())
+        lines = ["[Desktop Entry]", "Type=Application", f"Name={clean(names.get('en') or a['id'])}"]
+        if names.get("ar"):
+            lines.append(f"Name[ar]={clean(names['ar'])}")
+        if descs.get("en"):
+            lines.append(f"Comment={clean(descs['en'])}")
+        if descs.get("ar"):
+            lines.append(f"Comment[ar]={clean(descs['ar'])}")
+        lines += [f"Exec={exec_line}", f"Icon={icon}", "Terminal=false",
+                  f"Categories={MENU_CATS.get(a.get('category'), 'Utility;')}", f"X-GNUTUX-Store-Id={a['id']}"]
+        with open(path + ".tmp", "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+        os.chmod(path + ".tmp", 0o755)
+        os.replace(path + ".tmp", path)
+        subprocess.run(["update-desktop-database", DESKTOP_DIR], check=False,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return path
+
+    def save_record(self, aid, rec):
+        if rec is None:
+            self.installed.pop(aid, None)
+        else:
+            self.installed[aid] = rec
+        write_json(INSTALLED, self.installed)
+
+    def install(self, a, asset):
+        aid = a["id"]
+        if aid in self.busy or not asset["url"].startswith(ALLOWED):
+            return
+        name = loc(a.get("name", {})) or aid
+        st = {"label": label(tr("installing", p="0%"), "muted"), "bar": Gtk.ProgressBar(), "cancel": False}
+        self.busy[aid] = st
+        self.refresh_detail()
+
+        def progress(frac, text):
+            st["bar"].set_fraction(frac)
+            st["label"].set_text(text)
+            return False
+
+        def work():
+            try:
+                if asset["kind"] == "appimage":
+                    os.makedirs(APPS_DIR, exist_ok=True)
+                    dest = os.path.join(APPS_DIR, f"{aid}.AppImage")
+                else:
+                    os.makedirs(CACHE, exist_ok=True)
+                    dest = os.path.join(CACHE, f"{aid}.flatpak")
+                part = dest + ".part"
+                h, got, total = hashlib.sha256(), 0, max(1, asset.get("size") or 1)
+                with fetch(asset["url"], 60) as r, open(part, "wb") as f:
+                    while chunk := r.read(262144):
+                        f.write(chunk)
+                        h.update(chunk)
+                        got += len(chunk)
+                        GLib.idle_add(progress, min(1.0, got / total),
+                                      tr("installing", p=f"{min(100, got * 100 // total)}%  ·  {human(got)} / {human(total)}"))
+                GLib.idle_add(progress, 1.0, tr("verifying"))
+                want = (asset.get("sha256") or "").lower()
+                if want and h.hexdigest() != want:
+                    os.remove(part)
+                    raise ValueError(tr("bad_sum"))
+                rec = {"type": asset["kind"], "version": a.get("version", ""), "sha256": h.hexdigest(),
+                       "asset": asset["name"], "verified": bool(want)}
+                if asset["kind"] == "appimage":
+                    os.chmod(part, 0o755)
+                    os.replace(part, dest)
+                    rec["file"] = dest
+                else:
+                    os.replace(part, dest)
+                    before = self.flatpak_apps()
+                    res = subprocess.run(["flatpak", "install", "--user", "-y", "--noninteractive", dest],
+                                         capture_output=True, text=True)
+                    os.remove(dest)
+                    if res.returncode:
+                        raise RuntimeError(((res.stderr or res.stdout).strip().splitlines() or ["flatpak"])[-1])
+                    new = sorted(self.flatpak_apps() - before)
+                    old = (self.installed.get(aid) or {}).get("ref")
+                    rec["ref"] = new[0] if new else old
+                GLib.idle_add(self.install_done, a, rec, None)
+            except Exception as ex:  # noqa: BLE001 - reported to the user
+                msg = str(ex) if isinstance(ex, ValueError) else tr("fail", e=ex)
+                GLib.idle_add(self.install_done, a, None, msg)
+        threading.Thread(target=work, daemon=True).start()
+        self.toast(tr("installing", p="") + " " + name)
+
+    @staticmethod
+    def flatpak_apps():
+        res = subprocess.run(["flatpak", "list", "--user", "--app", "--columns=application"],
+                             capture_output=True, text=True)
+        return set(res.stdout.split())
+
+    def install_done(self, a, rec, err):
+        aid = a["id"]
+        self.busy.pop(aid, None)
+        if err:
+            self.toast(err)
+            self.refresh_detail()
+            return False
+
+        def finish(icon):
+            if rec["type"] == "appimage":
+                rec["desktop"] = self.write_desktop(a, desktop_quote(rec["file"]) + " %U", icon)
+            rec["icon"] = icon if icon.startswith("/") else ""
+            self.save_record(aid, rec)
+            self.toast(tr("done_install", n=loc(a.get("name", {})) or aid) +
+                       ("" if rec.get("verified") else "  " + tr("unverified")))
+            self.refresh_detail()
+        if rec["type"] == "appimage":
+            self.save_icon(a, finish)
+        else:
+            finish("")
+        return False
+
+    def launch_system(self, a):
+        path = self.system_entry(a)
+        kf = GLib.KeyFile()
+        try:
+            kf.load_from_file(path, GLib.KeyFileFlags.NONE)
+            cmd = kf.get_string("Desktop Entry", "Exec")
+        except GLib.Error as ex:
+            self.toast(tr("fail", e=ex.message))
+            return
+        argv = [w for w in GLib.shell_parse_argv(cmd)[1] if not (w.startswith("%") and len(w) == 2)]
+        # apps under /opt also live in /usr/lib/opt (the /opt link is made at boot)
+        if argv and argv[0].startswith("/opt/") and not os.path.exists(argv[0]):
+            argv[0] = "/usr/lib/opt/" + argv[0][len("/opt/"):]
+        try:
+            subprocess.Popen(argv, start_new_session=True, cwd=GLib.get_home_dir())
+        except OSError as ex:
+            self.toast(tr("fail", e=ex))
+
+    def launch_app(self, a):
+        rec = self.installed.get(a["id"]) or {}
+        try:
+            if rec.get("type") == "appimage" and os.path.exists(rec.get("file", "")):
+                subprocess.Popen([rec["file"]], start_new_session=True, cwd=GLib.get_home_dir())
+            elif rec.get("type") == "flatpak" and rec.get("ref"):
+                subprocess.Popen(["flatpak", "run", rec["ref"]], start_new_session=True)
+        except OSError as ex:
+            self.toast(tr("fail", e=ex))
+
+    def add_web(self, a):
+        url = a.get("web", "")
+        if not url.startswith("https://"):
+            return
+
+        def finish(icon):
+            path = self.write_desktop(a, "xdg-open " + desktop_quote(url), icon)
+            self.save_record(a["id"], {"type": "web", "desktop": path, "icon": icon if icon.startswith("/") else ""})
+            self.toast(tr("menu_added", n=loc(a.get("name", {})) or a["id"]))
+            self.refresh_detail()
+        self.save_icon(a, finish)
+
+    def remove(self, a):
+        aid = a["id"]
+        rec = self.installed.get(aid) or {}
+        if rec.get("type") == "flatpak" and rec.get("ref"):
+            subprocess.run(["flatpak", "uninstall", "--user", "-y", "--noninteractive", rec["ref"]],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for key in ("file", "desktop", "icon"):
+            p = rec.get(key)
+            # only files this store made
+            if p and os.path.isfile(p) and (p.startswith(APPS_DIR + os.sep) or p.startswith(DESKTOP_DIR + os.sep)
+                                             or p.startswith(ICON_DIR + os.sep)):
+                os.remove(p)
+        subprocess.run(["update-desktop-database", DESKTOP_DIR], check=False,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.save_record(aid, None)
+        if rec.get("type") != "web":
+            self.toast(tr("done_remove", n=loc(a.get("name", {})) or aid))
+        self.refresh_detail()
+
+
+if __name__ == "__main__":
+    sys.exit(Store().run(sys.argv))

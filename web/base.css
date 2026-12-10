@@ -1,0 +1,39 @@
+/* Page frame of the stand-alone store: colours, header, buttons, footer. A site that
+   includes the store (store.json "styles") uses its own style sheet instead; it only
+   needs the same colour names (:root), .wrap, header.top, nav and .btn. */
+
+:root { --gold:#D9AA2A; --gold-hi:#EED229; --ink:#F1E9D2; --muted:#A39C8A; --bg:#07060A; --glass:rgba(30,28,22,.55);
+        --line:rgba(217,170,42,.32); }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); line-height:1.7;
+       font-family:"Noto Kufi Arabic","Noto Sans Arabic","Noto Sans","Segoe UI",system-ui,sans-serif; }
+a { color:var(--gold-hi); }
+.wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+header.top { position:sticky; top:0; z-index:10; backdrop-filter:blur(14px); background:rgba(7,6,10,.72);
+             border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; gap:18px; height:64px; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--gold-hi); text-decoration:none; font-size:1.15rem; }
+.brand img { width:36px; height:36px; }
+nav { display:flex; gap:18px; margin-inline-start:auto; flex-wrap:wrap; }
+nav a { color:var(--ink); text-decoration:none; opacity:.85; }
+nav a:hover { color:var(--gold-hi); opacity:1; }
+.lang { border:1px solid var(--line); border-radius:999px; padding:2px 12px; text-decoration:none; }
+.hero { position:relative; min-height:min(86vh,860px); display:flex; align-items:center; overflow:hidden; }
+.hero::before { content:""; position:absolute; inset:0; background:url(hero.jpg) center/cover no-repeat; }
+.btn { padding:.7em 1.6em; border-radius:12px; font-weight:700; text-decoration:none; margin:.3em; }
+.btn.gold { background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#120E05; }
+.btn.glass { background:rgba(217,170,42,.10); border:1px solid rgba(217,170,42,.5); color:var(--ink); }
+.btn.off { opacity:.55; pointer-events:none; }
+.btn { display:inline-flex; align-items:center; gap:.55em; }
+.btn svg.fa { width:1.05em; height:1.05em; }
+footer { border-top:1px solid var(--line); padding:32px 0; color:var(--muted); font-size:.92rem; }
+html, body { overflow-x:clip; }
+html.embed header.top, html.embed footer, html.embed .intro { display:none; }
+html.embed .controls { top:0; }
+html.embed .store { padding-top:12px; }
+@media (max-width:760px) {
+  header.top .wrap { height:auto; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; gap:8px 16px; }
+  nav { order:3; width:100%; margin:0; gap:14px; font-size:.95rem; }
+  .lang { margin-inline-start:auto; }
+}

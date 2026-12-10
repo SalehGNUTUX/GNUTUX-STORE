@@ -1,0 +1,23 @@
+{
+ "owner": "SalehGNUTUX",
+ "title": {"ar": "متجر GNUTUX", "en": "GNUTUX Store"},
+ "subtitle": {
+  "ar": "كل مشاريع GNUTUX الحرة في مكان واحد: برامج لينكس، وتطبيقات الهاتف، وتطبيقات الويب والمواقع، وأدوات الطرفية.",
+  "en": "Every free GNUTUX project in one place: Linux apps, phone apps, web apps and websites, and terminal tools."
+ },
+ "note": {
+  "ar": "يأتي المتجر مثبّتاً في نظام <a href=\"https://salehgnutux.github.io/GNUTUX-OS/\" target=\"_blank\" rel=\"noopener\">GNUTUX OS</a>، وله تطبيق لسطح المكتب يعمل على بقية توزيعات لينكس.",
+  "en": "The store comes with <a href=\"https://salehgnutux.github.io/GNUTUX-OS/\" target=\"_blank\" rel=\"noopener\">GNUTUX OS</a>, and has a desktop app that runs on other Linux distributions."
+ },
+ "brand": {"name": {"ar": "متجر GNUTUX", "en": "GNUTUX Store"}, "logo": "logo.png", "favicon": "favicon.png"},
+ "nav": [
+  {"label": {"ar": "مشاريع GNUTUX", "en": "GNUTUX projects"}, "href": {"ar": "https://salehgnutux.github.io/gnutux/", "en": "https://salehgnutux.github.io/gnutux/"}},
+  {"label": {"ar": "نظام GNUTUX OS", "en": "GNUTUX OS"}, "href": {"ar": "https://salehgnutux.github.io/GNUTUX-OS/", "en": "https://salehgnutux.github.io/GNUTUX-OS/en/"}},
+  {"label": {"ar": "الشيفرة المصدرية", "en": "Source code"}, "href": {"ar": "https://github.com/SalehGNUTUX/GNUTUX-STORE", "en": "https://github.com/SalehGNUTUX/GNUTUX-STORE"}}
+ ],
+ "catalog": "docs",
+ "pages": {"ar": "docs/index.html", "en": "docs/en/index.html"},
+ "assets": "docs/assets",
+ "styles": ["base.css"],
+ "overrides": "overrides.json"
+}

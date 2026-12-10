@@ -1,0 +1,508 @@
+{
+ "_doc": "Hand-written details that win over what tools/build.py detects. Per repository: name {ar,en}, desc {ar,en}, category (see CATEGORIES in tools/build.py), platforms (list: desktop, android, web, cli), web (URL of the web app), icon, screenshots, hide (true). A gnutux.json file in the repository, with the same keys, wins over this file.",
+ "bassam-gnu-linux": {
+  "name": {
+   "ar": "بسّام",
+   "en": "Bassam"
+  },
+  "category": "internet",
+  "desc": {
+   "ar": "بسّام: شبكة تواصل اجتماعي عربية حرة، تطبيق سطح المكتب.",
+   "en": "Bassam: a free Arabic social network (fediverse), desktop app."
+  }
+ },
+ "bassam_android": {
+  "name": {
+   "ar": "بسّام للهاتف",
+   "en": "Bassam for Android"
+  },
+  "category": "internet",
+  "desc": {
+   "ar": "تطبيق بسّام، الشبكة الاجتماعية العربية الحرة، على أندرويد.",
+   "en": "Bassam, the free Arabic fediverse social network, on Android."
+  }
+ },
+ "Firqah-Najiyah": {
+  "name": {
+   "ar": "الفرقة الناجية",
+   "en": "Al-Firqah an-Najiyah"
+  },
+  "category": "islamic",
+  "desc": {
+   "en": "A website presenting the sound creed and exposing deviant sects."
+  },
+  "platforms": [
+   "web",
+   "android"
+  ]
+ },
+ "GMD": {
+  "name": {
+   "ar": "GMD منزّل الوسائط",
+   "en": "GMD Media Downloader"
+  },
+  "category": "media",
+  "desc": {
+   "en": "Download and convert media on GNU/Linux."
+  }
+ },
+ "GMD-PHONE": {
+  "name": {
+   "ar": "GMD للهاتف",
+   "en": "GMD for Android"
+  },
+  "category": "media",
+  "desc": {
+   "ar": "نسخة الهاتف من منزّل الوسائط GMD: تنزيل الوسائط وتحويلها على أندرويد.",
+   "en": "The phone edition of GNU Media Downloader: download and convert media on Android."
+  }
+ },
+ "gnutux": {
+  "name": {
+   "ar": "مدونة غنوتوكس",
+   "en": "GNUTUX Blog"
+  },
+  "category": "internet",
+  "platforms": [
+   "web"
+  ],
+  "desc": {
+   "en": "A blog about GNU/Linux and free software."
+  }
+ },
+ "GNUTUX-OS": {
+  "name": {
+   "ar": "نظام GNUTUX OS",
+   "en": "GNUTUX OS"
+  },
+  "category": "system",
+  "platforms": [
+   "desktop"
+  ],
+  "desc": {
+   "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
+   "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
+  }
+ },
+ "GT-BMS": {
+  "name": {
+   "ar": "مراقب البطاريات GT-BMS",
+   "en": "GT-BMS Battery Monitor"
+  },
+  "category": "utilities",
+  "desc": {
+   "ar": "مراقبة أنظمة إدارة البطاريات عبر البلوتوث على أندرويد (JBD وJK وDaly وغيرها)، مع منبّهات الشحن.",
+   "en": "Bluetooth battery-management-system monitor for Android (JBD, JK, Daly and more), with charge alerts."
+  }
+ },
+ "GT-CLPM": {
+  "name": {
+   "ar": "مدير الحزم GT-CLPM",
+   "en": "GT-CLPM Package Manager"
+  },
+  "category": "system",
+  "desc": {
+   "ar": "مدير حزم غنوتوكس، نسخة الطرفية.",
+   "en": "The GNUTUX package manager, terminal edition."
+  }
+ },
+ "gt-customterminal": {
+  "name": {
+   "ar": "تخصيص الطرفية",
+   "en": "Custom Terminal"
+  },
+  "category": "system",
+  "desc": {
+   "en": "Set up and customize your terminal."
+  }
+ },
+ "GT-DAYN": {
+  "name": {
+   "ar": "دَيْن",
+   "en": "GT-DAYN"
+  },
+  "category": "productivity",
+  "desc": {
+   "ar": "إدارة الديون والمصاريف المالية.",
+   "en": "Manage debts and expenses."
+  }
+ },
+ "GT-GMT": {
+  "name": {
+   "ar": "مدير محمّل الإقلاع GT-GMT",
+   "en": "GT-GMT GRUB Manager"
+  },
+  "category": "system",
+  "desc": {
+   "ar": "أداة إدارة محمّل الإقلاع GRUB.",
+   "en": "A tool to manage the GRUB boot loader."
+  }
+ },
+ "GT-hikam": {
+  "name": {
+   "ar": "حِكَم",
+   "en": "GT-Hikam"
+  },
+  "category": "utilities",
+  "desc": {
+   "en": "Random words of wisdom in the terminal and in notifications."
+  }
+ },
+ "GT-IconScaler": {
+  "name": {
+   "ar": "مُحجِّم الأيقونات",
+   "en": "Icon Scaler"
+  },
+  "category": "productivity",
+  "desc": {
+   "ar": "تحويل أيقونات مشروعك وتوليدها بكل الأحجام.",
+   "en": "Convert your project's icons and generate every size."
+  }
+ },
+ "gt-imt": {
+  "name": {
+   "ar": "أداة ملفات ISO/IMG",
+   "en": "GT-IMT ISO/IMG Tool"
+  },
+  "category": "system",
+  "desc": {
+   "ar": "أداة متقدمة لضمّ ملفات ISO وIMG وإدارتها، بواجهة سهلة.",
+   "en": "An advanced tool to mount and manage ISO/IMG files, with an easy interface."
+  }
+ },
+ "GT-IpNet": {
+  "name": {
+   "ar": "تشخيص الشبكة GT-IpNet",
+   "en": "GT-IpNet"
+  },
+  "category": "network",
+  "desc": {
+   "ar": "أداة تشخيص الشبكة.",
+   "en": "A network diagnostic tool."
+  }
+ },
+ "GT-MARKDAWIN": {
+  "name": {
+   "ar": "مارك دَوِّن",
+   "en": "MarkDawin"
+  },
+  "category": "productivity",
+  "desc": {
+   "en": "A modern Arabic Markdown editor."
+  }
+ },
+ "GT-MISHKATKIDS": {
+  "name": {
+   "ar": "مِشكاة الطفل",
+   "en": "Mishkat Kids"
+  },
+  "category": "education",
+  "desc": {
+   "ar": "تطبيق تعليمي للأطفال من 4 إلى 10 سنوات: الحروف والأرقام والقراءة والقصص والقرآن والقيم، بإطار إسلامي، ويعمل دون إنترنت.",
+   "en": "A learning app for children aged 4 to 10: letters, numbers, reading, stories, Quran and values, in an Islamic frame, working offline."
+  },
+  "platforms": [
+   "desktop",
+   "android",
+   "web"
+  ]
+ },
+ "GT-MMC": {
+  "name": {
+   "ar": "محوّل الوسائط GT-MMC",
+   "en": "GT-MMC Media Converter"
+  },
+  "category": "media",
+  "desc": {
+   "ar": "محوّل الوسائط المتعددة من GNUTUX.",
+   "en": "The GNUTUX multimedia converter."
+  }
+ },
+ "GT-MuslimApp": {
+  "name": {
+   "ar": "برنامج المسلم",
+   "en": "Muslim App"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "برنامج المسلم للذكر والصلاة.",
+   "en": "Dhikr and prayer times."
+  }
+ },
+ "GT-NEWSTECH": {
+  "name": {
+   "ar": "أخبار التقنية",
+   "en": "GNUTUX NewsTech"
+  },
+  "category": "internet",
+  "desc": {
+   "en": "An open-source news site: GNUTUX projects, free software, GNU/Linux, tech, AI and Linux gaming, in Arabic and English."
+  }
+ },
+ "GT-POWERLINE": {
+  "name": {
+   "ar": "إعداد Powerline",
+   "en": "Powerline Setup"
+  },
+  "category": "system",
+  "desc": {
+   "ar": "أداة بسيطة لتثبيت Powerline وإعداده.",
+   "en": "A simple tool to install and set up Powerline."
+  }
+ },
+ "GT-QURANREADER": {
+  "name": {
+   "ar": "قارئ القرآن",
+   "en": "Quran Reader"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "مستعرض وقارئ الذكر الحكيم.",
+   "en": "Read and browse the Holy Quran."
+  }
+ },
+ "GT-QURANREADER-WEB": {
+  "name": {
+   "ar": "قارئ القرآن (ويب)",
+   "en": "Quran Reader (web)"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "اقرأ القرآن الكريم واستمع إليه.",
+   "en": "Read and listen to the Holy Quran."
+  }
+ },
+ "GT-SALAT": {
+  "name": {
+   "ar": "مواقيت الصلاة GT-SALAT",
+   "en": "GT-SALAT Prayer Times"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "تطبيق سطح مكتب متكامل لمواقيت الصلاة والأذكار على غنو/لينكس، بواجهة عصرية.",
+   "en": "A complete desktop app for prayer times and adhkar on GNU/Linux, with a modern interface."
+  },
+  "platforms": [
+   "desktop"
+  ]
+ },
+ "GT-salat-dikr": {
+  "name": {
+   "ar": "الصلاة والذكر (الطرفية)",
+   "en": "Salat & Dhikr (terminal)"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "مواقيت الصلاة والأذكار في الطرفية وإشعارات النظام.",
+   "en": "Prayer times and dhikr in the terminal and system notifications."
+  }
+ },
+ "GT-SALAT-PHONE": {
+  "name": {
+   "ar": "مواقيت الصلاة للهاتف",
+   "en": "GT-SALAT for Android"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "تطبيق إسلامي شامل لأندرويد، يبدأ بمواقيت الصلاة وجدولة الأذان.",
+   "en": "A complete Islamic app for Android, starting with prayer times and adhan scheduling."
+  }
+ },
+ "GT-SARARIM": {
+  "name": {
+   "ar": "سارة ريم",
+   "en": "GT-SARARIM"
+  },
+  "category": "education",
+  "desc": {
+   "ar": "سارة ريم: تطبيق تعليمي ممتع للأطفال، عالم من المعرفة والمرح.",
+   "en": "A fun learning app for children: a world of knowledge and play."
+  }
+ },
+ "GT-SHARIK": {
+  "name": {
+   "ar": "شارك",
+   "en": "Sharik"
+  },
+  "category": "internet"
+ },
+ "GT-SHI": {
+  "name": {
+   "ar": "معلومات العتاد GT-SHI",
+   "en": "GT-SHI System Info"
+  },
+  "category": "system",
+  "desc": {
+   "ar": "برنامج معلومات العتاد والنظام.",
+   "en": "System and hardware information."
+  }
+ },
+ "GT-SIRM": {
+  "name": {
+   "ar": "صانع الريلز الإسلامية",
+   "en": "Islamic Reels Maker"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "صانع ريلز إسلامية بجودة احترافية: قرآن وحديث وأذكار وأسماء الله الحسنى وأدعية وحِكَم.",
+   "en": "Make professional Islamic reels: Quran, hadith, adhkar, the Names of Allah, supplications and wisdom."
+  },
+  "platforms": [
+   "desktop",
+   "android",
+   "web"
+  ]
+ },
+ "GT-SPEEDOMETER": {
+  "name": {
+   "ar": "عدّاد السرعة",
+   "en": "Speedometer"
+  },
+  "category": "utilities",
+  "desc": {
+   "ar": "عدّاد سرعة ومسافة ومسار للهاتف، يعرض عناصره فوق الكاميرا ويسجّل الرحلة.",
+   "en": "A speed, distance and route meter for your phone, drawn over the live camera, that records the trip."
+  }
+ },
+ "GT-SQR": {
+  "name": {
+   "ar": "ريلز القرآن",
+   "en": "Short Quran Reels"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "صانع ريلز القرآن الكريم.",
+   "en": "Make short Quran reels."
+  }
+ },
+ "GT-SQRM": {
+  "name": {
+   "ar": "صانع ريلز القرآن (لينكس)",
+   "en": "Quran Reels Maker (Linux)"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "صانع ريلز القرآن الكريم، نسخة سطح المكتب لغنو/لينكس.",
+   "en": "Make short Quran reels, desktop edition for GNU/Linux."
+  }
+ },
+ "GT-STACER": {
+  "name": {
+   "ar": "GT-STACER",
+   "en": "GT-STACER"
+  },
+  "category": "system",
+  "desc": {
+   "ar": "محسّن نظام لينكس ومراقبه.",
+   "en": "Linux system optimizer and monitor."
+  },
+  "platforms": [
+   "desktop"
+  ]
+ },
+ "GT-TAHAKOM": {
+  "name": {
+   "ar": "تَحَكُّم",
+   "en": "Tahakom"
+  },
+  "category": "utilities",
+  "desc": {
+   "ar": "تحكّم في التلفاز والأجهزة من هاتفك عبر الشبكة والأشعة تحت الحمراء وجسر WiFi-IR.",
+   "en": "Control your TV and devices from your phone over WiFi, infrared or a WiFi-IR bridge."
+  }
+ },
+ "gt-usdr": {
+  "name": {
+   "ar": "منقذ الأقراص GT-USDR",
+   "en": "GT-USDR Drive Rescue"
+  },
+  "category": "system",
+  "desc": {
+   "ar": "أداة رسومية لفحص الأقراص الخارجية (USB وSD) وإصلاحها وتهيئتها وإنقاذها.",
+   "en": "A graphical tool to check, repair, format and rescue USB and SD drives."
+  }
+ },
+ "GT-ZAKAT": {
+  "name": {
+   "ar": "حاسبة الزكاة",
+   "en": "Zakat Calculator"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "تعرّف على الزكاة في الإسلام واحسبها.",
+   "en": "Learn about zakat in Islam and calculate it."
+  }
+ },
+ "GT_HISNMUSLIM": {
+  "name": {
+   "ar": "حصن المسلم",
+   "en": "Hisn al-Muslim"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "أدعية وأذكار من القرآن والسنة النبوية.",
+   "en": "Supplications and adhkar from the Quran and the Sunnah."
+  }
+ },
+ "GT_MUSLIMPORTAL": {
+  "name": {
+   "ar": "بوابة المسلم",
+   "en": "Muslim Portal"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "أوقات الصلاة والطقس والأذكار اليومية وأكثر.",
+   "en": "Prayer times, weather, daily adhkar and more."
+  }
+ },
+ "GT_QURANRADIO": {
+  "name": {
+   "ar": "إذاعات القرآن",
+   "en": "Quran Radio"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "مشغّل الإذاعات القرآنية.",
+   "en": "Listen to Quran radio stations."
+  }
+ },
+ "matjari": {
+  "name": {
+   "ar": "متجري",
+   "en": "Matjari"
+  },
+  "category": "productivity",
+  "desc": {
+   "ar": "نظام نقاط بيع (POS) متكامل ومفتوح المصدر للمتاجر الصغيرة والمتوسطة.",
+   "en": "A complete open-source point-of-sale (POS) system for small and medium shops."
+  }
+ },
+ "radiowayak": {
+  "name": {
+   "ar": "إذاعة وياك",
+   "en": "Radio Wayak"
+  },
+  "category": "islamic",
+  "desc": {
+   "ar": "محطة وياك الإذاعية للقرآن الكريم والسنة النبوية.",
+   "en": "Radio Wayak: Quran and Sunnah radio."
+  }
+ },
+ "GNUTUX-STORE": {
+  "name": {
+   "ar": "متجر GNUTUX",
+   "en": "GNUTUX Store"
+  },
+  "category": "system",
+  "desc": {
+   "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
+   "en": "Every GNUTUX project in one self-updating store that fits in any site."
+  },
+  "platforms": [
+   "desktop",
+   "web"
+  ],
+  "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
+  "icon": "app/org.gnutux.Store.svg"
+ }
+}
