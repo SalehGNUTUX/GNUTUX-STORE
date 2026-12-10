@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T11:47Z",
+ "generated": "2026-12-10T11:54Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -66,7 +66,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-10",
-   "pushed": "2026-12-10T11:46:29Z",
+   "pushed": "2026-12-10T11:52:46Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 0,
@@ -1732,7 +1732,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/gt-bms/qr.svg",
    "version": "desktop-v1.0.1",
    "released": "2026-12-03",
    "updated": "2026-12-03",
@@ -1768,6 +1768,16 @@
      "size": 65472544,
      "sha256": "7dff20a73f5843cd6370af42306a70c193fcfddc7f953622cf4c782843900e4d",
      "arch": "amd64"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GT-BMS-v2.1-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v2.1/GT-BMS-v2.1-release.apk",
+     "size": 7017020,
+     "sha256": "c4ec877876b35dd3ed031bb972b11388dfe34b2fb783780747a76ce46271ed85",
+     "arch": "",
+     "version": "v2.1"
     }
    ]
   },

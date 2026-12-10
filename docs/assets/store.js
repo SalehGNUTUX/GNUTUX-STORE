@@ -99,7 +99,7 @@
     a.platforms.forEach(function (p) {
       var items = a.assets.filter(function (x) { return x.platform === p; });
       if (p === "desktop") items = rank(items);
-      var s = '<div class="dsec"><h3>' + plIcon(p) + esc(D.plat[p]) + "</h3>";
+      var s = '<div class="dsec"><h3>' + plIcon(p) + esc(D.plat[p]) + (items.length && items[0].version ? ' <small dir="ltr">' + esc(items[0].version) + "</small>" : "") + "</h3>";
       if (p === "web" && a.web) s += '<div class="dl"><a class="btn gold" href="' + esc(a.web) + '">' + esc(T.open) + "</a></div>";
       else if (p === "cli") s += "<p>" + esc(T.cli_hint) + "</p>";
       if (items.length) {
@@ -189,10 +189,15 @@
   function releases(a, done, stamp) {
     if (!D.owner) { done(false); return; }
     ask("repos/" + D.owner + "/" + a.id + "/releases?per_page=20", stamp, function (list) {
-      var rel = (list || []).filter(function (r) { return !r.draft; })
-        .sort(function (x, y) { return x.at < y.at ? 1 : -1; })[0];
+      var rels = (list || []).filter(function (r) { return !r.draft; })
+        .sort(function (x, y) { return x.at < y.at ? 1 : -1; }), rel = rels[0];
       if (!rel) { done(false); return; }
-      var now = files(rel), same = function (l) { return l.map(function (f) { return f.url + f.size; }).sort().join(); };
+      var now = files(rel), of = function (l, p) { return l.filter(function (f) { return f.platform === p; }); };
+      ["desktop", "android"].forEach(function (p) {  // released separately: all_assets() in tools/build.py
+        for (var i = 1; i < rels.length && !of(now, p).length; i++)
+          now = now.concat(of(files(rels[i]), p).map(function (f) { f.version = rels[i].tag; return f; }));
+      });
+      var same = function (l) { return l.map(function (f) { return f.url + f.size; }).sort().join(); };
       if (rel.tag === a.version && same(now) === same(a.assets)) { done(false); return; }
       // the checksums a project publishes in a separate file are only in the built page
       now.forEach(function (f) { var o = a.assets.filter(function (x) { return x.url === f.url && x.size === f.size; })[0]; if (o && !f.sha256) f.sha256 = o.sha256; });
