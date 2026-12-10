@@ -379,8 +379,14 @@ class GitHub:
         rels = [r for r in self.ask(f"repos/{OWNER}/{a['id']}/releases?per_page=20", stamp) or [] if not r["draft"]]
         if not rels or not kinds:
             return False
-        rel = max(rels, key=lambda r: r["at"])
+        rels.sort(key=lambda r: r["at"], reverse=True)
+        rel = rels[0]
         now, old = self.files(rel, kinds), a.get("assets", [])
+        for plat in ("desktop", "android"):  # released separately: all_assets() in tools/build.py
+            for r in rels[1:]:
+                if any(x["platform"] == plat for x in now):
+                    break
+                now += [{**x, "version": r["tag"]} for x in self.files(r, kinds) if x["platform"] == plat]
         if rel["tag"] == a.get("version") and {(x["url"], x["size"]) for x in now} == {(x["url"], x["size"]) for x in old}:
             return False
         for x in now:  # checksums published in a separate file are only in the catalog
@@ -591,7 +597,9 @@ class Store(Adw.Application):
             return "system"
         if not rec or rec.get("type") == "web":
             return ""
-        return "update" if a.get("version") and rec.get("version") != a["version"] and self.linux_asset(a) else "installed"
+        asset = self.linux_asset(a)
+        new = asset and (asset.get("version") or a.get("version"))
+        return "update" if new and rec.get("version") != new else "installed"
 
     def linux_asset(self, a):
         def ok(x):
@@ -1058,7 +1066,7 @@ class Store(Adw.Application):
             specs = []
             if rec and rec.get("type") in ("appimage", "flatpak"):
                 if asset and self.state(a) == "update":
-                    specs.append((tr("update", v=a["version"]), "gold", lambda: self.install(a, asset)))
+                    specs.append((tr("update", v=asset.get("version") or a["version"]), "gold", lambda: self.install(a, asset)))
                 specs.append((tr("run"), "gold" if self.state(a) != "update" else "glass-btn", lambda: self.launch_app(a)))
                 specs.append((tr("remove"), "danger", lambda: self.remove(a)))
             else:
@@ -1219,7 +1227,7 @@ class Store(Adw.Application):
                 if want and h.hexdigest() != want:
                     os.remove(part)
                     raise ValueError(tr("bad_sum"))
-                rec = {"type": asset["kind"], "version": a.get("version", ""), "sha256": h.hexdigest(),
+                rec = {"type": asset["kind"], "version": asset.get("version") or a.get("version", ""), "sha256": h.hexdigest(),
                        "asset": asset["name"], "verified": bool(want)}
                 if asset["kind"] == "appimage":
                     os.chmod(part, 0o755)

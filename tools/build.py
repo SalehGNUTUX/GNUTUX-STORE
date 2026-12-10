@@ -350,15 +350,30 @@ def category_of(r, text):
     return "utilities"
 
 
-def latest_release(name):
-    """The release published last. GitHub lists releases by the date of their
-    commit, so the first one is not always the newest. (web/store.js and
-    app/gnutux-store choose the same way.)"""
+def newest_releases(name):
+    """The releases, the one published last first. GitHub lists them by the date
+    of their commit, so its first one is not always the newest. (web/store.js
+    and app/gnutux-store choose the same way, all_assets() included.)"""
     try:
         rels = [r for r in api(f"repos/{OWNER}/{name}/releases?per_page=20") if not r.get("draft")]
     except urllib.error.HTTPError:
-        return None
-    return max(rels, key=lambda r: r.get("published_at") or "", default=None)
+        return []
+    return sorted(rels, key=lambda r: r.get("published_at") or "", reverse=True)
+
+
+def all_assets(rels):
+    """The files of the newest release. Some projects release their desktop and
+    Android versions separately: a platform the newest release lacks comes from
+    the newest earlier one that has it, and those files say their own version."""
+    out = release_assets(rels[0]) if rels else []
+    for plat in ("desktop", "android"):
+        for rel in rels[1:]:
+            if any(a["platform"] == plat for a in out):
+                break
+            if any(p == plat and a["name"].lower().endswith(suf)
+                   for a in rel.get("assets", []) for suf, _k, p in ASSET_KINDS):
+                out += [{**a, "version": rel["tag_name"]} for a in release_assets(rel) if a["platform"] == plat]
+    return out
 
 
 def release_assets(rel):
@@ -460,8 +475,9 @@ def fetch():
             continue
         print("==>", name)
 
-        rel = latest_release(name)
-        assets = release_assets(rel) if rel else []
+        rels = newest_releases(name)
+        rel = rels[0] if rels else None
+        assets = all_assets(rels)
         kinds = {a["kind"] for a in assets}
         pages = f"https://{OWNER.lower()}.github.io/{name}/" if r.get("has_pages") else ""
         home = (r.get("homepage") or "").strip()

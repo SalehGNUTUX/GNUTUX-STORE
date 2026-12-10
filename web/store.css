@@ -54,6 +54,7 @@ dialog::backdrop { background:rgba(0,0,0,.65); backdrop-filter:blur(4px); }
 .gal img { height:300px; max-width:85%; border-radius:12px; border:1px solid var(--line); scroll-snap-align:start; object-fit:contain; background:#000; }
 .dsec { margin-top:18px; }
 .dsec h3 { color:var(--gold-hi); font-size:1rem; display:flex; align-items:center; gap:8px; margin:0 0 8px; }
+.dsec h3 small { color:var(--muted, #A39C8A); font-weight:400; }
 .dl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .dl .btn { margin:0; padding:.5em 1.1em; }
 .dl small { opacity:.72; font-weight:600; }
