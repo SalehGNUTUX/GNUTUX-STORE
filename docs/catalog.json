@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T11:46Z",
+ "generated": "2026-12-10T11:47Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -38,6 +38,42 @@
    "assets": []
   },
   {
+   "id": "GNUTUX-STORE",
+   "name": {
+    "ar": "متجر GNUTUX",
+    "en": "GNUTUX Store"
+   },
+   "desc": {
+    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
+    "en": "Every GNUTUX project in one self-updating store that fits in any site."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
+   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
+   "page": "",
+   "icon": "media/gnutux-store/icon.svg",
+   "icon_src": [
+    "app/org.gnutux.Store.svg",
+    "91851c163173e3cac7ea0951951b6d9fb99d6204"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "",
+   "released": "",
+   "updated": "2026-12-10",
+   "pushed": "2026-12-10T11:46:29Z",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 0,
+   "fork": false,
+   "assets": []
+  },
+  {
    "id": "GT-SHARIK",
    "name": {
     "ar": "شارك",
@@ -63,7 +99,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/gt-sharik/qr.svg",
    "version": "v1.8.0",
    "released": "2026-12-09",
    "updated": "2026-12-09",
@@ -273,7 +309,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/gmd-phone/qr.svg",
    "version": "v26.12.1",
    "released": "2026-12-08",
    "updated": "2026-12-08",
@@ -356,7 +392,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/matjari/qr.svg",
    "version": "matjari-2.9.10",
    "released": "2026-12-07",
    "updated": "2026-12-07",
@@ -560,7 +596,7 @@
      "940a84e6d370b94aac537d6b2e35525168f7996d"
     ]
    ],
-   "qr": null,
+   "qr": "media/gt-dayn/qr.svg",
    "version": "GT-DAYN-1.0.2",
    "released": "2026-04-23",
    "updated": "2026-12-04",
@@ -790,7 +826,7 @@
      "ffa1622afca50ac43c39c79a7c2c1da4333bacb7"
     ]
    ],
-   "qr": null,
+   "qr": "media/gt-markdawin/qr.svg",
    "version": "GT-MARKDAWIN-3.2",
    "released": "2026-06-22",
    "updated": "2026-12-04",
@@ -930,7 +966,7 @@
      "3b7db474aead22215fac78801152c9f9e5df14d6"
     ]
    ],
-   "qr": null,
+   "qr": "media/gt-quranreader/qr.svg",
    "version": "GT-QURANREADER-4.0.1",
    "released": "2026-05-24",
    "updated": "2026-12-04",
@@ -1226,7 +1262,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/gt-sararim/qr.svg",
    "version": "GT-SARARIM-v2.3",
    "released": "2026-04-19",
    "updated": "2026-12-04",
@@ -1597,7 +1633,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/gt_quranradio/qr.svg",
    "version": "QuranRadio-v2.1.0",
    "released": "2026-04-02",
    "updated": "2026-12-04",
@@ -1783,7 +1819,7 @@
      "e2f55ce511eb1a3609036cbe4a8e0e6232cd8f5b"
     ]
    ],
-   "qr": null,
+   "qr": "media/gt-mishkatkids/qr.svg",
    "version": "v1.10.0",
    "released": "2026-11-19",
    "updated": "2026-11-19",
@@ -1855,7 +1891,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/gt-salat-phone/qr.svg",
    "version": "v2.3.1",
    "released": "2026-11-13",
    "updated": "2026-11-13",
@@ -1911,7 +1947,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/gt-sirm/qr.svg",
    "version": "v1.5.0",
    "released": "2026-09-14",
    "updated": "2026-09-14",
@@ -1983,7 +2019,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/gt-speedometer/qr.svg",
    "version": "v1.0.1",
    "released": "2026-09-12",
    "updated": "2026-09-12",
@@ -2133,7 +2169,7 @@
    "icon_src": null,
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/bassam_android/qr.svg",
    "version": "v0.1",
    "released": "2023-04-29",
    "updated": "2026-09-04",
@@ -2614,7 +2650,7 @@
      "cacfb8558cbd104762b1910c2e57353c4b3ac15b"
     ]
    ],
-   "qr": null,
+   "qr": "media/gt-tahakom/qr.svg",
    "version": "v1.1.0",
    "released": "2026-07-28",
    "updated": "2026-07-28",
@@ -2660,7 +2696,7 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
+   "qr": "media/firqah-najiyah/qr.svg",
    "version": "v1.0.0",
    "released": "2026-07-10",
    "updated": "2026-07-10",

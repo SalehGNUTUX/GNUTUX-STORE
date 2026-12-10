@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- GNUTUX Store: gold bag on black glass (GNUTUX OS identity) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A2312"/>
+      <stop offset=".55" stop-color="#0B0A07"/>
+      <stop offset="1" stop-color="#1A1408"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".72" cy=".2" r=".7">
+      <stop offset="0" stop-color="#D9AA2A" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#D9AA2A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E05A"/>
+      <stop offset=".5" stop-color="#EED229"/>
+      <stop offset="1" stop-color="#B8860B"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#glow)"/>
+  <rect x="6.75" y="6.75" width="114.5" height="114.5" rx="27.25" fill="none" stroke="#D9AA2A" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M46 46 V40 a18 18 0 0 1 36 0 V46" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M30 46 h68 l-5 52 a8 8 0 0 1 -8 7 H43 a8 8 0 0 1 -8 -7 Z" fill="url(#gold)"/>
+  <path d="M30 46 h68 l-1 10 H31 Z" fill="#FFF4C0" fill-opacity=".35"/>
+  <path d="M64 63 l4.6 9.4 10.4 1.5 -7.5 7.3 1.8 10.3 -9.3 -4.9 -9.3 4.9 1.8 -10.3 -7.5 -7.3 10.4 -1.5 Z" fill="#120E05"/>
+</svg>
