@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T06:26Z",
+ "generated": "2026-12-13T23:46Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -19,21 +19,21 @@
    ],
    "repo": "https://github.com/SalehGNUTUX/bassam-app",
    "web": "",
-   "page": "https://bassam.social",
+   "page": "https://salehgnutux.github.io/bassam-app/",
    "icon": "media/bassam-app/icon.webp",
    "icon_src": [
     "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-    "c1d5eb8d405d38cbcdb10b74148c64e21e9de18c"
+    "eb14a4d7ea9ccc84bf31ac03cf762cc94a217cd0"
    ],
    "shots": [],
    "shot_src": [],
    "qr": "media/bassam-app/qr.svg",
    "version": "v2.0.0",
    "released": "2026-12-12",
-   "updated": "2026-12-12",
-   "pushed": "2026-12-12T18:27:02Z",
-   "license": "MIT",
-   "language": "Rust",
+   "updated": "2026-12-13",
+   "pushed": "2026-12-13T09:36:38Z",
+   "license": "GPL-3.0",
+   "language": "HTML",
    "stars": 0,
    "fork": false,
    "assets": [
@@ -129,8 +129,8 @@
    "qr": null,
    "version": "gnutux-os-pro-sale-12.2026",
    "released": "2026-12-11",
-   "updated": "2026-12-12",
-   "pushed": "2026-12-12T15:06:58Z",
+   "updated": "2026-12-13",
+   "pushed": "2026-12-13T06:39:37Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
@@ -165,8 +165,8 @@
    "qr": null,
    "version": "",
    "released": "",
-   "updated": "2026-12-12",
-   "pushed": "2026-12-12T14:47:35Z",
+   "updated": "2026-12-13",
+   "pushed": "2026-12-13T06:26:34Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 0,
@@ -200,10 +200,10 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-sharik/qr.svg",
-   "version": "v2.1.0",
-   "released": "2026-12-12",
-   "updated": "2026-12-12",
-   "pushed": "2026-12-12T18:16:49Z",
+   "version": "v2.1.1",
+   "released": "2026-12-13",
+   "updated": "2026-12-13",
+   "pushed": "2026-12-13T10:30:50Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 3,
@@ -212,73 +212,73 @@
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GT-SHARIK-2.1.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/GT-SHARIK-2.1.0.apk",
-     "size": 2738972,
-     "sha256": "0b528ebfa44ca5f2b56703497fe76bbc4a093082c3a1be79b471fff178eb1553",
+     "name": "GT-SHARIK-2.1.1.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.1/GT-SHARIK-2.1.1.apk",
+     "size": 2821740,
+     "sha256": "93708b45a3bfdb4d39023828fbd97c55ad5ae319b50cab3c692bfd8bf70230a6",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GT-SHARIK-2.1.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/GT-SHARIK-2.1.0.AppImage",
-     "size": 126794897,
-     "sha256": "231c0df1bd46c89ccf78fe607ea6e7c8882bbb986b606f6cb9ff59e4d10bf85b",
+     "name": "GT-SHARIK-2.1.1.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.1/GT-SHARIK-2.1.1.AppImage",
+     "size": 126877003,
+     "sha256": "1c8ef07aeb4d57a4d00e54d138a557c39246da6a2505c2fe70fa2dd256d4e8f5",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "gt-sharik-2.1.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/gt-sharik-2.1.0.x86_64.rpm",
-     "size": 91189325,
-     "sha256": "8474738e47e884bc4792d50f816713a1f28c6bce91e0e5dc14ef649cb232ccc3",
+     "name": "gt-sharik-2.1.1.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.1/gt-sharik-2.1.1.x86_64.rpm",
+     "size": 91235973,
+     "sha256": "a848fc998302a04214b63112c9180709ed4a39e270cae354ffc0e73ef88db03b",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "gt-sharik_2.1.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/gt-sharik_2.1.0_amd64.deb",
-     "size": 102294288,
-     "sha256": "8403ad916994cb40b5f6ec22e1dfa88b73388284e7810f9e1400daf23e3e94e0",
+     "name": "gt-sharik_2.1.1_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.1/gt-sharik_2.1.1_amd64.deb",
+     "size": 102366864,
+     "sha256": "48b4706870ece2744cd0245ebb3a988123a407ae15f1c9dda69fc21f4315d237",
      "arch": "amd64"
     },
     {
      "kind": "apk",
      "platform": "android",
-     "name": "Sharik-Global-2.1.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/Sharik-Global-2.1.0.apk",
-     "size": 13837356,
-     "sha256": "a2dbe1772d67290d0019c6aa45396e9233a1439d8e2a0d0173cba5ef66663e6e",
+     "name": "Sharik-Global-2.1.1.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.1/Sharik-Global-2.1.1.apk",
+     "size": 13920120,
+     "sha256": "8e065b49896e1a0064edcfaab612b2bc799609b0c96e3e57fa130d28fca5c75b",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "Sharik-Global-2.1.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/Sharik-Global-2.1.0.AppImage",
-     "size": 134026825,
-     "sha256": "d9d09fc97823256046974ce1e8663957932ff22d88a60479d23df305a893efc3",
+     "name": "Sharik-Global-2.1.1.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.1/Sharik-Global-2.1.1.AppImage",
+     "size": 134104732,
+     "sha256": "abcbd6c5fff337e12f75c633d5f29b85ae88cfb84ba9643060235211b5037295",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "sharik-global-2.1.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/sharik-global-2.1.0.x86_64.rpm",
-     "size": 96144945,
-     "sha256": "b9fd322ad92fbb757ad3c65d24b0c5747b97b51501a6cd3a296f6f7955e8368d",
+     "name": "sharik-global-2.1.1.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.1/sharik-global-2.1.1.x86_64.rpm",
+     "size": 96189729,
+     "sha256": "543dca671cd6f1e10d9245721a29d753d9b96a0269a7670a0e37c730761715a0",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "sharik-global_2.1.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/sharik-global_2.1.0_amd64.deb",
-     "size": 107813256,
-     "sha256": "5fc41a5da11a895e6b943d71819a179da4289d9950a4e4ea8432f4129a2b1006",
+     "name": "sharik-global_2.1.1_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.1/sharik-global_2.1.1_amd64.deb",
+     "size": 107882344,
+     "sha256": "dbadd11579cc522175d826515eeb6a77bdae0239208555d89f3a4dc78e085a9c",
      "arch": "amd64"
     }
    ]
@@ -2146,156 +2146,6 @@
      "url": "https://github.com/SalehGNUTUX/GT-SPEEDOMETER/releases/download/v1.0.1/GT-SPEEDOMETER-1.0.1-libre-release.apk",
      "size": 13972655,
      "sha256": "463551894bdfef147d24148faf44fb4eaecd10e524c31c3c1fe838df13c6b11e",
-     "arch": ""
-    }
-   ]
-  },
-  {
-   "id": "bassam-gnu-linux",
-   "name": {
-    "ar": "بسّام",
-    "en": "Bassam"
-   },
-   "desc": {
-    "ar": "بسّام: شبكة تواصل اجتماعي عربية حرة، تطبيق سطح المكتب.",
-    "en": "Bassam: a free Arabic social network (fediverse), desktop app."
-   },
-   "category": "internet",
-   "platforms": [
-    "desktop"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/bassam-gnu-linux",
-   "web": "",
-   "page": "https://bassam.social",
-   "icon": "media/bassam-gnu-linux/icon.webp",
-   "icon_src": [
-    "build/logo.png",
-    "d67bbdf54231d7313882287e11d77637cb4425f8"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "v1.0.0",
-   "released": "2022-12-20",
-   "updated": "2026-09-04",
-   "pushed": "2026-09-04T07:00:46Z",
-   "license": "MIT",
-   "language": "JavaScript",
-   "stars": 13,
-   "fork": false,
-   "assets": [
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "bassam-social-1.0.0-amd64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/bassam-gnu-linux/releases/download/v1.0.0/bassam-social-1.0.0-amd64.AppImage",
-     "size": 584984770,
-     "sha256": "",
-     "arch": "amd64"
-    },
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "bassam-social-1.0.0-armv7l.AppImage",
-     "url": "https://github.com/SalehGNUTUX/bassam-gnu-linux/releases/download/v1.0.0/bassam-social-1.0.0-armv7l.AppImage",
-     "size": 573145974,
-     "sha256": "",
-     "arch": "armv7l"
-    },
-    {
-     "kind": "snap",
-     "platform": "desktop",
-     "name": "bassam-social_1.0.0_armhf.snap",
-     "url": "https://github.com/SalehGNUTUX/bassam-gnu-linux/releases/download/v1.0.0/bassam-social_1.0.0_armhf.snap",
-     "size": 554708992,
-     "sha256": "",
-     "arch": "armhf"
-    },
-    {
-     "kind": "flatpak",
-     "platform": "desktop",
-     "name": "bassam.social-1.0.0-x86_64.flatpak",
-     "url": "https://github.com/SalehGNUTUX/bassam-gnu-linux/releases/download/v1.0.0/bassam.social-1.0.0-x86_64.flatpak",
-     "size": 68466920,
-     "sha256": "",
-     "arch": "x86_64"
-    },
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "bassam.social-1.0.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/bassam-gnu-linux/releases/download/v1.0.0/bassam.social-1.0.0.AppImage",
-     "size": 94966440,
-     "sha256": "",
-     "arch": ""
-    },
-    {
-     "kind": "rpm",
-     "platform": "desktop",
-     "name": "bassam.social-1.0.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/bassam-gnu-linux/releases/download/v1.0.0/bassam.social-1.0.0.x86_64.rpm",
-     "size": 66650397,
-     "sha256": "",
-     "arch": "x86_64"
-    },
-    {
-     "kind": "deb",
-     "platform": "desktop",
-     "name": "bassam.social_1.0.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/bassam-gnu-linux/releases/download/v1.0.0/bassam.social_1.0.0_amd64.deb",
-     "size": 68594276,
-     "sha256": "",
-     "arch": "amd64"
-    },
-    {
-     "kind": "snap",
-     "platform": "desktop",
-     "name": "bassam.social_1.0.0_amd64.snap",
-     "url": "https://github.com/SalehGNUTUX/bassam-gnu-linux/releases/download/v1.0.0/bassam.social_1.0.0_amd64.snap",
-     "size": 80756736,
-     "sha256": "",
-     "arch": "amd64"
-    }
-   ]
-  },
-  {
-   "id": "bassam_android",
-   "name": {
-    "ar": "بسّام للهاتف",
-    "en": "Bassam for Android"
-   },
-   "desc": {
-    "ar": "تطبيق بسّام، الشبكة الاجتماعية العربية الحرة، على أندرويد.",
-    "en": "Bassam, the free Arabic fediverse social network, on Android."
-   },
-   "category": "internet",
-   "platforms": [
-    "android"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/bassam_android",
-   "web": "",
-   "page": "https://bassam.social",
-   "icon": null,
-   "icon_src": null,
-   "shots": [],
-   "shot_src": [],
-   "qr": "media/bassam_android/qr.svg",
-   "version": "v0.1",
-   "released": "2023-04-29",
-   "updated": "2026-09-04",
-   "pushed": "2026-09-04T07:00:48Z",
-   "license": "GPL-2.0",
-   "language": "",
-   "stars": 1,
-   "fork": false,
-   "assets": [
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "bassam.android.0.1.apk",
-     "url": "https://github.com/SalehGNUTUX/bassam_android/releases/download/v0.1/bassam.android.0.1.apk",
-     "size": 1338606,
-     "sha256": "",
      "arch": ""
     }
    ]
