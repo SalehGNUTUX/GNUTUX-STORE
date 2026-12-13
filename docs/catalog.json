@@ -1,7 +1,107 @@
 {
- "generated": "2026-12-12T14:47Z",
+ "generated": "2026-12-13T06:26Z",
  "owner": "SalehGNUTUX",
  "apps": [
+  {
+   "id": "bassam-app",
+   "name": {
+    "ar": "bassam-app",
+    "en": "bassam-app"
+   },
+   "desc": {
+    "ar": "بسّام: تطبيق منصة التواصل الاجتماعي العربية الحرّة لسطح المكتب (لينكس) وأندرويد — Bassam fediverse app for GNU/Linux & Android",
+    "en": "بسّام: تطبيق منصة التواصل الاجتماعي العربية الحرّة لسطح المكتب (لينكس) وأندرويد — Bassam fediverse app for GNU/Linux & Android"
+   },
+   "category": "network",
+   "platforms": [
+    "desktop",
+    "android"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/bassam-app",
+   "web": "",
+   "page": "https://bassam.social",
+   "icon": "media/bassam-app/icon.webp",
+   "icon_src": [
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "c1d5eb8d405d38cbcdb10b74148c64e21e9de18c"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": "media/bassam-app/qr.svg",
+   "version": "v2.0.0",
+   "released": "2026-12-12",
+   "updated": "2026-12-12",
+   "pushed": "2026-12-12T18:27:02Z",
+   "license": "MIT",
+   "language": "Rust",
+   "stars": 0,
+   "fork": false,
+   "assets": [
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "bassam-social-2.0.0-1.aarch64.rpm",
+     "url": "https://github.com/SalehGNUTUX/bassam-app/releases/download/v2.0.0/bassam-social-2.0.0-1.aarch64.rpm",
+     "size": 2283403,
+     "sha256": "5fc9d67d1d5e2f7b42332abf49d77fd82a5dc525a7466f9023e96fa43dec4709",
+     "arch": "aarch64"
+    },
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "bassam-social-2.0.0-1.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/bassam-app/releases/download/v2.0.0/bassam-social-2.0.0-1.x86_64.rpm",
+     "size": 2340971,
+     "sha256": "d47d0d0c41e566529ba896206d5936896c501aed54c3f87caec2f73078f539fc",
+     "arch": "x86_64"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "bassam-social-2.0.0.apk",
+     "url": "https://github.com/SalehGNUTUX/bassam-app/releases/download/v2.0.0/bassam-social-2.0.0.apk",
+     "size": 650422,
+     "sha256": "550c9f2b02f98b99aaf179c9b10ce85813640b35e359123346155e8dcd1554ce",
+     "arch": ""
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "bassam-social_2.0.0_aarch64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/bassam-app/releases/download/v2.0.0/bassam-social_2.0.0_aarch64.AppImage",
+     "size": 79059464,
+     "sha256": "ad3a981a7393466e376c54cd8f74c7c531f3e290ca09bb03709778c8828b6bbe",
+     "arch": "aarch64"
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "bassam-social_2.0.0_amd64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/bassam-app/releases/download/v2.0.0/bassam-social_2.0.0_amd64.AppImage",
+     "size": 80976376,
+     "sha256": "98d3b074cae00fc0a7894d805e088981e9dfad6837b4277e90dfad57f903f961",
+     "arch": "amd64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "bassam-social_2.0.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/bassam-app/releases/download/v2.0.0/bassam-social_2.0.0_amd64.deb",
+     "size": 2335542,
+     "sha256": "a8e452484750fbb5345978d70127cde7bde345292d342ae5d0ea360aadf1eedc",
+     "arch": "amd64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "bassam-social_2.0.0_arm64.deb",
+     "url": "https://github.com/SalehGNUTUX/bassam-app/releases/download/v2.0.0/bassam-social_2.0.0_arm64.deb",
+     "size": 2277068,
+     "sha256": "cc1eb1abcff05fc4018e6cbc979ffbd86d1845b0121bea3f68cbb0600675c9d0",
+     "arch": "arm64"
+    }
+   ]
+  },
   {
    "id": "GNUTUX-OS",
    "name": {
@@ -30,10 +130,46 @@
    "version": "gnutux-os-pro-sale-12.2026",
    "released": "2026-12-11",
    "updated": "2026-12-12",
-   "pushed": "2026-12-12T12:25:46Z",
+   "pushed": "2026-12-12T15:06:58Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
+   "fork": false,
+   "assets": []
+  },
+  {
+   "id": "GNUTUX-STORE",
+   "name": {
+    "ar": "متجر GNUTUX",
+    "en": "GNUTUX Store"
+   },
+   "desc": {
+    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
+    "en": "Every GNUTUX project in one self-updating store that fits in any site."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
+   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
+   "page": "",
+   "icon": "media/gnutux-store/icon.svg",
+   "icon_src": [
+    "app/org.gnutux.Store.svg",
+    "91851c163173e3cac7ea0951951b6d9fb99d6204"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "",
+   "released": "",
+   "updated": "2026-12-12",
+   "pushed": "2026-12-12T14:47:35Z",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 0,
    "fork": false,
    "assets": []
   },
@@ -64,10 +200,10 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-sharik/qr.svg",
-   "version": "v2.0.0",
+   "version": "v2.1.0",
    "released": "2026-12-12",
    "updated": "2026-12-12",
-   "pushed": "2026-12-12T11:00:40Z",
+   "pushed": "2026-12-12T18:16:49Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 3,
@@ -76,112 +212,76 @@
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GT-SHARIK-2.0.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.0.0/GT-SHARIK-2.0.0.apk",
-     "size": 2732012,
-     "sha256": "b48c1a4ccf67d0857cb65d6840e443313ab741fc71be5049876599c44a3d6fec",
+     "name": "GT-SHARIK-2.1.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/GT-SHARIK-2.1.0.apk",
+     "size": 2738972,
+     "sha256": "0b528ebfa44ca5f2b56703497fe76bbc4a093082c3a1be79b471fff178eb1553",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GT-SHARIK-2.0.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.0.0/GT-SHARIK-2.0.0.AppImage",
-     "size": 126790886,
-     "sha256": "34467157a20b1fb88aafaf1d3d5ab347d87d795d0f98e34ab26ce309781dc586",
+     "name": "GT-SHARIK-2.1.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/GT-SHARIK-2.1.0.AppImage",
+     "size": 126794897,
+     "sha256": "231c0df1bd46c89ccf78fe607ea6e7c8882bbb986b606f6cb9ff59e4d10bf85b",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "gt-sharik-2.0.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.0.0/gt-sharik-2.0.0.x86_64.rpm",
-     "size": 91179157,
-     "sha256": "1cbb4e987370822f2de3cd598794b40e09ac99b108e47621bffafca25ca39ec2",
+     "name": "gt-sharik-2.1.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/gt-sharik-2.1.0.x86_64.rpm",
+     "size": 91189325,
+     "sha256": "8474738e47e884bc4792d50f816713a1f28c6bce91e0e5dc14ef649cb232ccc3",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "gt-sharik_2.0.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.0.0/gt-sharik_2.0.0_amd64.deb",
-     "size": 102288464,
-     "sha256": "da6ae9687c19608954eab9c2715411727c3d07435ab5adc356cc7b5c8d16a82d",
+     "name": "gt-sharik_2.1.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/gt-sharik_2.1.0_amd64.deb",
+     "size": 102294288,
+     "sha256": "8403ad916994cb40b5f6ec22e1dfa88b73388284e7810f9e1400daf23e3e94e0",
      "arch": "amd64"
     },
     {
      "kind": "apk",
      "platform": "android",
-     "name": "Sharik-Global-2.0.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.0.0/Sharik-Global-2.0.0.apk",
-     "size": 13830388,
-     "sha256": "54dce6cee769ae245cb3714a23248ccf8822f1223a2475d53443da6d10407ba9",
+     "name": "Sharik-Global-2.1.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/Sharik-Global-2.1.0.apk",
+     "size": 13837356,
+     "sha256": "a2dbe1772d67290d0019c6aa45396e9233a1439d8e2a0d0173cba5ef66663e6e",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "Sharik-Global-2.0.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.0.0/Sharik-Global-2.0.0.AppImage",
-     "size": 134018699,
-     "sha256": "1228ad8416dbe4f46c5b66b8b75762d018e45093d4267ea1a1664f29f54c3a84",
+     "name": "Sharik-Global-2.1.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/Sharik-Global-2.1.0.AppImage",
+     "size": 134026825,
+     "sha256": "d9d09fc97823256046974ce1e8663957932ff22d88a60479d23df305a893efc3",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "sharik-global-2.0.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.0.0/sharik-global-2.0.0.x86_64.rpm",
-     "size": 96130189,
-     "sha256": "d18d0386c61ffcc47c42092d2e6ce07f1568d1705c5a0daf9895fd5e9bdf35ca",
+     "name": "sharik-global-2.1.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/sharik-global-2.1.0.x86_64.rpm",
+     "size": 96144945,
+     "sha256": "b9fd322ad92fbb757ad3c65d24b0c5747b97b51501a6cd3a296f6f7955e8368d",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "sharik-global_2.0.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.0.0/sharik-global_2.0.0_amd64.deb",
-     "size": 107805008,
-     "sha256": "a4284b01fbe6567566365560de74aae17776cb9be678b5589831b2e90be9f8f0",
+     "name": "sharik-global_2.1.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.1.0/sharik-global_2.1.0_amd64.deb",
+     "size": 107813256,
+     "sha256": "5fc41a5da11a895e6b943d71819a179da4289d9950a4e4ea8432f4129a2b1006",
      "arch": "amd64"
     }
    ]
-  },
-  {
-   "id": "GNUTUX-STORE",
-   "name": {
-    "ar": "متجر GNUTUX",
-    "en": "GNUTUX Store"
-   },
-   "desc": {
-    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
-    "en": "Every GNUTUX project in one self-updating store that fits in any site."
-   },
-   "category": "system",
-   "platforms": [
-    "desktop",
-    "web"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
-   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
-   "page": "",
-   "icon": "media/gnutux-store/icon.svg",
-   "icon_src": [
-    "app/org.gnutux.Store.svg",
-    "91851c163173e3cac7ea0951951b6d9fb99d6204"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "",
-   "released": "",
-   "updated": "2026-12-11",
-   "pushed": "2026-12-11T23:27:44Z",
-   "license": "GPL-3.0",
-   "language": "Python",
-   "stars": 0,
-   "fork": false,
-   "assets": []
   },
   {
    "id": "GMD",
