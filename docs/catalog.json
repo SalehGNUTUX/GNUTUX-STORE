@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T14:01Z",
+ "generated": "2026-12-15T11:27Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -29,11 +29,47 @@
    "qr": null,
    "version": "gnutux-os-pro-sale-12.2026",
    "released": "2026-12-11",
-   "updated": "2026-12-14",
-   "pushed": "2026-12-14T10:15:51Z",
+   "updated": "2026-12-15",
+   "pushed": "2026-12-15T07:59:11Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
+   "fork": false,
+   "assets": []
+  },
+  {
+   "id": "GNUTUX-STORE",
+   "name": {
+    "ar": "متجر GNUTUX",
+    "en": "GNUTUX Store"
+   },
+   "desc": {
+    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
+    "en": "Every GNUTUX project in one self-updating store that fits in any site."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
+   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
+   "page": "",
+   "icon": "media/gnutux-store/icon.svg",
+   "icon_src": [
+    "app/org.gnutux.Store.svg",
+    "91851c163173e3cac7ea0951951b6d9fb99d6204"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "",
+   "released": "",
+   "updated": "2026-12-14",
+   "pushed": "2026-12-14T14:01:30Z",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 0,
    "fork": false,
    "assets": []
   },
@@ -136,42 +172,6 @@
      "arch": "arm64"
     }
    ]
-  },
-  {
-   "id": "GNUTUX-STORE",
-   "name": {
-    "ar": "متجر GNUTUX",
-    "en": "GNUTUX Store"
-   },
-   "desc": {
-    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
-    "en": "Every GNUTUX project in one self-updating store that fits in any site."
-   },
-   "category": "system",
-   "platforms": [
-    "desktop",
-    "web"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
-   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
-   "page": "",
-   "icon": "media/gnutux-store/icon.svg",
-   "icon_src": [
-    "app/org.gnutux.Store.svg",
-    "91851c163173e3cac7ea0951951b6d9fb99d6204"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "",
-   "released": "",
-   "updated": "2026-12-13",
-   "pushed": "2026-12-13T23:46:55Z",
-   "license": "GPL-3.0",
-   "language": "Python",
-   "stars": 0,
-   "fork": false,
-   "assets": []
   },
   {
    "id": "GT-SHARIK",
