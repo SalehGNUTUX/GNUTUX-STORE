@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T13:00Z",
+ "generated": "2026-12-17T19:01Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -39,10 +39,10 @@
     ]
    ],
    "qr": null,
-   "version": "v26.12.2-beta.4",
+   "version": "v26.12.2",
    "released": "2026-12-17",
    "updated": "2026-12-17",
-   "pushed": "2026-12-17T12:23:19Z",
+   "pushed": "2026-12-17T15:22:02Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 14,
@@ -51,58 +51,210 @@
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "GMD-26.12.2-beta.4-aarch64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-aarch64.rpm",
-     "size": 87459964,
-     "sha256": "80d82a3e7eb4ed7e5ba421ad48903cb214ea6b4f2f28566e9dda5d1c15b37b08",
+     "name": "GMD-26.12.2-aarch64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-aarch64.rpm",
+     "size": 87457493,
+     "sha256": "c87b8baa0a8e2867aaf464fa2b1887d9828fbf2b687682698ac528c101649903",
      "arch": "aarch64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "GMD-26.12.2-beta.4-amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-amd64.deb",
-     "size": 104881392,
-     "sha256": "8b64f5a8ffa62b503e506e1ecd495aa20e484c5494fff12422c03b79b63837bb",
+     "name": "GMD-26.12.2-amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-amd64.deb",
+     "size": 104881540,
+     "sha256": "4c9a00e8fdb3795558f03561e5c4119ee27e215f34a795daf4835b2532f6c0d2",
      "arch": "amd64"
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GMD-26.12.2-beta.4-arm64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-arm64.AppImage",
-     "size": 133747094,
-     "sha256": "e04881efc84f61e79a3df54496b55c76a844643b21489c3cb3b7ae4d2ce4ca5b",
+     "name": "GMD-26.12.2-arm64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-arm64.AppImage",
+     "size": 133747051,
+     "sha256": "be8014d30088fd6574d683172b3a51a4c1f8e7313f165f5a8a6e0b019fd9dfc3",
      "arch": "arm64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "GMD-26.12.2-beta.4-arm64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-arm64.deb",
-     "size": 99571108,
-     "sha256": "822023625ac5ec79b3afd86c58252376f616486858981ab5e929c7efd8ccc0c4",
+     "name": "GMD-26.12.2-arm64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-arm64.deb",
+     "size": 99571228,
+     "sha256": "56fe75413f6830be6aa5ad233606a5b98be2cf20ce05587ad393c23b7b7b91d2",
      "arch": "arm64"
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GMD-26.12.2-beta.4-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-x86_64.AppImage",
-     "size": 132575946,
-     "sha256": "7a426691a6de007c628d230ff44c284d55f038761b85333fc40ca4ff39f1cfac",
+     "name": "GMD-26.12.2-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-x86_64.AppImage",
+     "size": 132575919,
+     "sha256": "3ca03fd7a79edbcf4dc569d21a92207e517307af8ce0a460751a5ff26a4cbed9",
      "arch": "x86_64"
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "GMD-26.12.2-beta.4-x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-x86_64.rpm",
-     "size": 92531328,
-     "sha256": "17aaf6cef16d69051f59c83d8aab01babb4e18d97e5672dc6545a4680b9d5ece",
+     "name": "GMD-26.12.2-x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-x86_64.rpm",
+     "size": 92530709,
+     "sha256": "babf2c01caf0877608ad88b3929f30c84c0b926da84dd569061a82bd174f4c9a",
      "arch": "x86_64"
     }
    ]
+  },
+  {
+   "id": "GMD-PHONE",
+   "name": {
+    "ar": "GMD للهاتف",
+    "en": "GMD for Android"
+   },
+   "desc": {
+    "ar": "نسخة الهاتف من منزّل الوسائط GMD: تنزيل الوسائط وتحويلها على أندرويد.",
+    "en": "The phone edition of GNU Media Downloader: download and convert media on Android."
+   },
+   "category": "media",
+   "platforms": [
+    "android"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GMD-PHONE",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GMD-PHONE/",
+   "icon": "media/gmd-phone/icon.webp",
+   "icon_src": [
+    "site-assets/gmd-icon.png",
+    "17f7ea365a23d9e4ec4eec406ee11cd657f8d244"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": "media/gmd-phone/qr.svg",
+   "version": "v26.12.2",
+   "released": "2026-12-17",
+   "updated": "2026-12-17",
+   "pushed": "2026-12-17T15:21:49Z",
+   "license": "GPL-3.0",
+   "language": "Kotlin",
+   "stars": 4,
+   "fork": false,
+   "assets": [
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.2-arm64-v8a-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.2/GMD-PHONE-v26.12.2-arm64-v8a-release.apk",
+     "size": 42961291,
+     "sha256": "15a13ba42f6bb6b292d10817d7197746a1c7528233dd39612d1114dfdbefc44f",
+     "arch": "arm64-v8a"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.2-armeabi-v7a-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.2/GMD-PHONE-v26.12.2-armeabi-v7a-release.apk",
+     "size": 40332447,
+     "sha256": "0f077c234861863c43541861eed8a864036f49786b04b18df4efb05c7f14147f",
+     "arch": "armeabi-v7a"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.2-universal-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.2/GMD-PHONE-v26.12.2-universal-release.apk",
+     "size": 155116257,
+     "sha256": "f68fe1d896088fe7cab2dfb58421ee603400ce2b43cac7539bcec6d51b1df34f",
+     "arch": "universal"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.2-x86-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.2/GMD-PHONE-v26.12.2-x86-release.apk",
+     "size": 44591470,
+     "sha256": "0c5d89816f02b44197d83e788bdbf1b37ab0170471d48047f34451e2e791e084",
+     "arch": "x86"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.2-x86_64-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.2/GMD-PHONE-v26.12.2-x86_64-release.apk",
+     "size": 45377122,
+     "sha256": "9c52a10ef4be7c4525f027d4a609c4b904c3ff4608fbd299f6da4641f53e728f",
+     "arch": "x86_64"
+    }
+   ]
+  },
+  {
+   "id": "GNUTUX-OS",
+   "name": {
+    "ar": "نظام GNUTUX OS",
+    "en": "GNUTUX OS"
+   },
+   "desc": {
+    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
+    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
+   "icon": "media/gnutux-os/icon.webp",
+   "icon_src": [
+    "docs/assets/favicon.png",
+    "e65c510ec5cd02c5e14ec0cd153bd7887845b1a4"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "gnutux-os-pro-sale-12.2026",
+   "released": "2026-12-11",
+   "updated": "2026-12-17",
+   "pushed": "2026-12-17T13:49:41Z",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 1,
+   "fork": false,
+   "assets": []
+  },
+  {
+   "id": "GNUTUX-STORE",
+   "name": {
+    "ar": "متجر GNUTUX",
+    "en": "GNUTUX Store"
+   },
+   "desc": {
+    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
+    "en": "Every GNUTUX project in one self-updating store that fits in any site."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
+   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
+   "page": "",
+   "icon": "media/gnutux-store/icon.svg",
+   "icon_src": [
+    "app/org.gnutux.Store.svg",
+    "91851c163173e3cac7ea0951951b6d9fb99d6204"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "",
+   "released": "",
+   "updated": "2026-12-17",
+   "pushed": "2026-12-17T13:00:57Z",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 0,
+   "fork": false,
+   "assets": []
   },
   {
    "id": "GT-BMS",
@@ -133,7 +285,7 @@
    "version": "v2.2",
    "released": "2026-12-17",
    "updated": "2026-12-17",
-   "pushed": "2026-12-17T12:42:18Z",
+   "pushed": "2026-12-17T18:45:29Z",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 2,
@@ -179,77 +331,6 @@
      "version": "desktop-v1.1"
     }
    ]
-  },
-  {
-   "id": "GNUTUX-OS",
-   "name": {
-    "ar": "نظام GNUTUX OS",
-    "en": "GNUTUX OS"
-   },
-   "desc": {
-    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
-    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
-   },
-   "category": "system",
-   "platforms": [
-    "desktop"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
-   "icon": "media/gnutux-os/icon.webp",
-   "icon_src": [
-    "docs/assets/favicon.png",
-    "e65c510ec5cd02c5e14ec0cd153bd7887845b1a4"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "gnutux-os-pro-sale-12.2026",
-   "released": "2026-12-11",
-   "updated": "2026-12-16",
-   "pushed": "2026-12-16T23:15:40Z",
-   "license": "GPL-3.0",
-   "language": "Python",
-   "stars": 1,
-   "fork": false,
-   "assets": []
-  },
-  {
-   "id": "GNUTUX-STORE",
-   "name": {
-    "ar": "متجر GNUTUX",
-    "en": "GNUTUX Store"
-   },
-   "desc": {
-    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
-    "en": "Every GNUTUX project in one self-updating store that fits in any site."
-   },
-   "category": "system",
-   "platforms": [
-    "desktop",
-    "web"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
-   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
-   "page": "",
-   "icon": "media/gnutux-store/icon.svg",
-   "icon_src": [
-    "app/org.gnutux.Store.svg",
-    "91851c163173e3cac7ea0951951b6d9fb99d6204"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "",
-   "released": "",
-   "updated": "2026-12-16",
-   "pushed": "2026-12-16T17:13:42Z",
-   "license": "GPL-3.0",
-   "language": "Python",
-   "stars": 0,
-   "fork": false,
-   "assets": []
   },
   {
    "id": "bassam-app",
@@ -458,87 +539,6 @@
      "size": 107882344,
      "sha256": "dbadd11579cc522175d826515eeb6a77bdae0239208555d89f3a4dc78e085a9c",
      "arch": "amd64"
-    }
-   ]
-  },
-  {
-   "id": "GMD-PHONE",
-   "name": {
-    "ar": "GMD للهاتف",
-    "en": "GMD for Android"
-   },
-   "desc": {
-    "ar": "نسخة الهاتف من منزّل الوسائط GMD: تنزيل الوسائط وتحويلها على أندرويد.",
-    "en": "The phone edition of GNU Media Downloader: download and convert media on Android."
-   },
-   "category": "media",
-   "platforms": [
-    "android"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GMD-PHONE",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GMD-PHONE/",
-   "icon": "media/gmd-phone/icon.webp",
-   "icon_src": [
-    "site-assets/gmd-icon.png",
-    "17f7ea365a23d9e4ec4eec406ee11cd657f8d244"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": "media/gmd-phone/qr.svg",
-   "version": "v26.12.1",
-   "released": "2026-12-08",
-   "updated": "2026-12-08",
-   "pushed": "2026-12-08T21:19:03Z",
-   "license": "GPL-3.0",
-   "language": "Kotlin",
-   "stars": 4,
-   "fork": false,
-   "assets": [
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.12.1-arm64-v8a-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-arm64-v8a-release.apk",
-     "size": 42923812,
-     "sha256": "d11d223861ebe67d8747ef241226883494722b28718b093f1787b80f83603c43",
-     "arch": "arm64-v8a"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.12.1-armeabi-v7a-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-armeabi-v7a-release.apk",
-     "size": 40294950,
-     "sha256": "438f59afd41415eb7b19eb63f8a92903c946bcb89ac07770a2813ec0d91a5082",
-     "arch": "armeabi-v7a"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.12.1-universal-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-universal-release.apk",
-     "size": 155078752,
-     "sha256": "8502a0da0b302a95ed17051b6b523f5fa1b4de03c8d76b177e41544ff5f2b102",
-     "arch": "universal"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.12.1-x86-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-x86-release.apk",
-     "size": 44553980,
-     "sha256": "d6a221e744228a9adf33109ffbb27bf32605c5606ba4711eb7e63121db8cd6fe",
-     "arch": "x86"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.12.1-x86_64-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-x86_64-release.apk",
-     "size": 45339627,
-     "sha256": "957a48f6f0313dca1a458931062864044d38d3839e3a84bb1ebd79e6d500478c",
-     "arch": "x86_64"
     }
    ]
   },
