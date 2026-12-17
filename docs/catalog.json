@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T19:01Z",
+ "generated": "2026-12-17T23:38Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -39,10 +39,10 @@
     ]
    ],
    "qr": null,
-   "version": "v26.12.2",
+   "version": "v26.12.3",
    "released": "2026-12-17",
    "updated": "2026-12-17",
-   "pushed": "2026-12-17T15:22:02Z",
+   "pushed": "2026-12-17T23:04:41Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 14,
@@ -51,55 +51,55 @@
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "GMD-26.12.2-aarch64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-aarch64.rpm",
-     "size": 87457493,
-     "sha256": "c87b8baa0a8e2867aaf464fa2b1887d9828fbf2b687682698ac528c101649903",
+     "name": "GMD-26.12.3-aarch64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.3/GMD-26.12.3-aarch64.rpm",
+     "size": 87464189,
+     "sha256": "956076ff1cd5870beb4c405e6790a9cb04fc55a573803e761e3353c70b4fbfdf",
      "arch": "aarch64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "GMD-26.12.2-amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-amd64.deb",
-     "size": 104881540,
-     "sha256": "4c9a00e8fdb3795558f03561e5c4119ee27e215f34a795daf4835b2532f6c0d2",
+     "name": "GMD-26.12.3-amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.3/GMD-26.12.3-amd64.deb",
+     "size": 104900912,
+     "sha256": "2c287de6214a9ac8ea204cc12061142b973ed5011e43286931c763528b7e13cd",
      "arch": "amd64"
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GMD-26.12.2-arm64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-arm64.AppImage",
-     "size": 133747051,
-     "sha256": "be8014d30088fd6574d683172b3a51a4c1f8e7313f165f5a8a6e0b019fd9dfc3",
+     "name": "GMD-26.12.3-arm64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.3/GMD-26.12.3-arm64.AppImage",
+     "size": 133763699,
+     "sha256": "6745154f641b6860feed2072f8692dd3f261b2ac683ad190b527121bdda77e57",
      "arch": "arm64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "GMD-26.12.2-arm64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-arm64.deb",
-     "size": 99571228,
-     "sha256": "56fe75413f6830be6aa5ad233606a5b98be2cf20ce05587ad393c23b7b7b91d2",
+     "name": "GMD-26.12.3-arm64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.3/GMD-26.12.3-arm64.deb",
+     "size": 99585408,
+     "sha256": "897feb979b2c6dcdc2a5ab705daa2fdc9495d968afa0f2583f03a92bfd5aefa2",
      "arch": "arm64"
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GMD-26.12.2-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-x86_64.AppImage",
-     "size": 132575919,
-     "sha256": "3ca03fd7a79edbcf4dc569d21a92207e517307af8ce0a460751a5ff26a4cbed9",
+     "name": "GMD-26.12.3-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.3/GMD-26.12.3-x86_64.AppImage",
+     "size": 132592605,
+     "sha256": "e4c6735992398c4e3bc46388f599fd7917b41bbc9c72dd4b7d14d1ab2e9e9df3",
      "arch": "x86_64"
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "GMD-26.12.2-x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2/GMD-26.12.2-x86_64.rpm",
-     "size": 92530709,
-     "sha256": "babf2c01caf0877608ad88b3929f30c84c0b926da84dd569061a82bd174f4c9a",
+     "name": "GMD-26.12.3-x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.3/GMD-26.12.3-x86_64.rpm",
+     "size": 92537141,
+     "sha256": "c759237ab5e0d7626f87ed1cbf8c2393346cf0fc2212253fc18a75efad7976f1",
      "arch": "x86_64"
     }
    ]
@@ -132,7 +132,7 @@
    "version": "v26.12.2",
    "released": "2026-12-17",
    "updated": "2026-12-17",
-   "pushed": "2026-12-17T15:21:49Z",
+   "pushed": "2026-12-17T23:18:47Z",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 4,
@@ -213,7 +213,7 @@
    "version": "gnutux-os-pro-sale-12.2026",
    "released": "2026-12-11",
    "updated": "2026-12-17",
-   "pushed": "2026-12-17T13:49:41Z",
+   "pushed": "2026-12-17T19:23:53Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
@@ -249,7 +249,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-17",
-   "pushed": "2026-12-17T13:00:57Z",
+   "pushed": "2026-12-17T19:01:11Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 0,
@@ -282,53 +282,51 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-bms/qr.svg",
-   "version": "v2.2",
+   "version": "desktop-v1.2",
    "released": "2026-12-17",
    "updated": "2026-12-17",
-   "pushed": "2026-12-17T18:45:29Z",
+   "pushed": "2026-12-17T19:28:32Z",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 2,
    "fork": false,
    "assets": [
     {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GT-BMS-v2.2-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v2.2/GT-BMS-v2.2-release.apk",
-     "size": 7178527,
-     "sha256": "176b01ddafeaa0f02f72330369f35962bebe876f593d1084e39c95e2ac6006f3",
-     "arch": ""
-    },
-    {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "gt-bms-desktop-1.1-1.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.1/gt-bms-desktop-1.1-1.x86_64.rpm",
-     "size": 79681059,
-     "sha256": "fa64f930a5d2dd0e4cab6d4c8885c6ff77e4a7764f87d1012806eb958b110918",
-     "arch": "x86_64",
-     "version": "desktop-v1.1"
+     "name": "gt-bms-desktop-1.2-1.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.2/gt-bms-desktop-1.2-1.x86_64.rpm",
+     "size": 79751318,
+     "sha256": "b8a9de42770cb517ddb73c242b767bfa459959c7c6ddb52c2e697be9e0905a5c",
+     "arch": "x86_64"
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GT-BMS-desktop-1.1-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.1/GT-BMS-desktop-1.1-x86_64.AppImage",
-     "size": 77060600,
-     "sha256": "79274f397b00399b2353778f89b3ccf454162a7a8ee0fdafbdf345e08ab7a559",
-     "arch": "x86_64",
-     "version": "desktop-v1.1"
+     "name": "GT-BMS-desktop-1.2-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.2/GT-BMS-desktop-1.2-x86_64.AppImage",
+     "size": 77130232,
+     "sha256": "13007996cc2d772d668a2d5d85cd4acd5cedf79173db2b11ef74bdb30613381c",
+     "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "gt-bms-desktop_1.1_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.1/gt-bms-desktop_1.1_amd64.deb",
-     "size": 69892082,
-     "sha256": "bcf840c2d8bf87de3837f03f071f61307752b232be959592ef39c6f52569def3",
-     "arch": "amd64",
-     "version": "desktop-v1.1"
+     "name": "gt-bms-desktop_1.2_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.2/gt-bms-desktop_1.2_amd64.deb",
+     "size": 69987722,
+     "sha256": "ed108b874ea56439efbd786193eeb9c4f37b1b34cfb7baf2d88ff624721a6d9c",
+     "arch": "amd64"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GT-BMS-v2.3-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v2.3/GT-BMS-v2.3-release.apk",
+     "size": 7342479,
+     "sha256": "f390eb65f1649f6441f6185c8e3f32b5dac898fe2cafbd5178ff7a3019d99b84",
+     "arch": "",
+     "version": "v2.3"
     }
    ]
   },
