@@ -1,7 +1,185 @@
 {
- "generated": "2026-12-16T17:13Z",
+ "generated": "2026-12-17T13:00Z",
  "owner": "SalehGNUTUX",
  "apps": [
+  {
+   "id": "GMD",
+   "name": {
+    "ar": "GMD منزّل الوسائط",
+    "en": "GMD Media Downloader"
+   },
+   "desc": {
+    "ar": "أداة تنزيل الوسائط و تحويلها على غنو/لينكس",
+    "en": "Download and convert media on GNU/Linux."
+   },
+   "category": "media",
+   "platforms": [
+    "desktop"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GMD",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GMD/",
+   "icon": "media/gmd/icon.webp",
+   "icon_src": [
+    "gmd-icon.png",
+    "2d01947a370363345a25f0c8f7cf0c83e01a4372"
+   ],
+   "shots": [
+    "media/gmd/shot1.webp",
+    "media/gmd/shot2.webp"
+   ],
+   "shot_src": [
+    [
+     "screenshot/gmd-gui-main-menu-ar.png",
+     "f652698a42b8975bead51edc4f5a58e3c657c682"
+    ],
+    [
+     "screenshot/gmd-gui-main-menu-en.png",
+     "445fe0efbcd77e7fa1c79b6420c347abe467ada3"
+    ]
+   ],
+   "qr": null,
+   "version": "v26.12.2-beta.4",
+   "released": "2026-12-17",
+   "updated": "2026-12-17",
+   "pushed": "2026-12-17T12:23:19Z",
+   "license": "GPL-3.0",
+   "language": "JavaScript",
+   "stars": 14,
+   "fork": false,
+   "assets": [
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "GMD-26.12.2-beta.4-aarch64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-aarch64.rpm",
+     "size": 87459964,
+     "sha256": "80d82a3e7eb4ed7e5ba421ad48903cb214ea6b4f2f28566e9dda5d1c15b37b08",
+     "arch": "aarch64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "GMD-26.12.2-beta.4-amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-amd64.deb",
+     "size": 104881392,
+     "sha256": "8b64f5a8ffa62b503e506e1ecd495aa20e484c5494fff12422c03b79b63837bb",
+     "arch": "amd64"
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "GMD-26.12.2-beta.4-arm64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-arm64.AppImage",
+     "size": 133747094,
+     "sha256": "e04881efc84f61e79a3df54496b55c76a844643b21489c3cb3b7ae4d2ce4ca5b",
+     "arch": "arm64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "GMD-26.12.2-beta.4-arm64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-arm64.deb",
+     "size": 99571108,
+     "sha256": "822023625ac5ec79b3afd86c58252376f616486858981ab5e929c7efd8ccc0c4",
+     "arch": "arm64"
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "GMD-26.12.2-beta.4-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-x86_64.AppImage",
+     "size": 132575946,
+     "sha256": "7a426691a6de007c628d230ff44c284d55f038761b85333fc40ca4ff39f1cfac",
+     "arch": "x86_64"
+    },
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "GMD-26.12.2-beta.4-x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.2-beta.4/GMD-26.12.2-beta.4-x86_64.rpm",
+     "size": 92531328,
+     "sha256": "17aaf6cef16d69051f59c83d8aab01babb4e18d97e5672dc6545a4680b9d5ece",
+     "arch": "x86_64"
+    }
+   ]
+  },
+  {
+   "id": "GT-BMS",
+   "name": {
+    "ar": "مراقب البطاريات GT-BMS",
+    "en": "GT-BMS Battery Monitor"
+   },
+   "desc": {
+    "ar": "مراقبة أنظمة إدارة البطاريات عبر البلوتوث على أندرويد (JBD وJK وDaly وغيرها)، مع منبّهات الشحن.",
+    "en": "Bluetooth battery-management-system monitor for Android (JBD, JK, Daly and more), with charge alerts."
+   },
+   "category": "utilities",
+   "platforms": [
+    "desktop",
+    "android"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GT-BMS",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GT-BMS/",
+   "icon": "media/gt-bms/icon.webp",
+   "icon_src": [
+    "site-assets/gt-bms-icon.png",
+    "3b44c0f0d726b76e6083b88c6bd6e0710ceb7175"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": "media/gt-bms/qr.svg",
+   "version": "v2.2",
+   "released": "2026-12-17",
+   "updated": "2026-12-17",
+   "pushed": "2026-12-17T12:42:18Z",
+   "license": "GPL-3.0",
+   "language": "Kotlin",
+   "stars": 2,
+   "fork": false,
+   "assets": [
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GT-BMS-v2.2-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v2.2/GT-BMS-v2.2-release.apk",
+     "size": 7178527,
+     "sha256": "176b01ddafeaa0f02f72330369f35962bebe876f593d1084e39c95e2ac6006f3",
+     "arch": ""
+    },
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "gt-bms-desktop-1.1-1.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.1/gt-bms-desktop-1.1-1.x86_64.rpm",
+     "size": 79681059,
+     "sha256": "fa64f930a5d2dd0e4cab6d4c8885c6ff77e4a7764f87d1012806eb958b110918",
+     "arch": "x86_64",
+     "version": "desktop-v1.1"
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "GT-BMS-desktop-1.1-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.1/GT-BMS-desktop-1.1-x86_64.AppImage",
+     "size": 77060600,
+     "sha256": "79274f397b00399b2353778f89b3ccf454162a7a8ee0fdafbdf345e08ab7a559",
+     "arch": "x86_64",
+     "version": "desktop-v1.1"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "gt-bms-desktop_1.1_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.1/gt-bms-desktop_1.1_amd64.deb",
+     "size": 69892082,
+     "sha256": "bcf840c2d8bf87de3837f03f071f61307752b232be959592ef39c6f52569def3",
+     "arch": "amd64",
+     "version": "desktop-v1.1"
+    }
+   ]
+  },
   {
    "id": "GNUTUX-OS",
    "name": {
@@ -30,7 +208,7 @@
    "version": "gnutux-os-pro-sale-12.2026",
    "released": "2026-12-11",
    "updated": "2026-12-16",
-   "pushed": "2026-12-16T15:39:55Z",
+   "pushed": "2026-12-16T23:15:40Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
@@ -66,7 +244,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-16",
-   "pushed": "2026-12-16T05:56:57Z",
+   "pushed": "2026-12-16T17:13:42Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 0,
@@ -280,108 +458,6 @@
      "size": 107882344,
      "sha256": "dbadd11579cc522175d826515eeb6a77bdae0239208555d89f3a4dc78e085a9c",
      "arch": "amd64"
-    }
-   ]
-  },
-  {
-   "id": "GMD",
-   "name": {
-    "ar": "GMD منزّل الوسائط",
-    "en": "GMD Media Downloader"
-   },
-   "desc": {
-    "ar": "أداة تنزيل الوسائط و تحويلها على غنو/لينكس",
-    "en": "Download and convert media on GNU/Linux."
-   },
-   "category": "media",
-   "platforms": [
-    "desktop"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GMD",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GMD/",
-   "icon": "media/gmd/icon.webp",
-   "icon_src": [
-    "gmd-icon.png",
-    "2d01947a370363345a25f0c8f7cf0c83e01a4372"
-   ],
-   "shots": [
-    "media/gmd/shot1.webp",
-    "media/gmd/shot2.webp"
-   ],
-   "shot_src": [
-    [
-     "screenshot/gmd-gui-main-menu-ar.png",
-     "f652698a42b8975bead51edc4f5a58e3c657c682"
-    ],
-    [
-     "screenshot/gmd-gui-main-menu-en.png",
-     "445fe0efbcd77e7fa1c79b6420c347abe467ada3"
-    ]
-   ],
-   "qr": null,
-   "version": "v26.12.1",
-   "released": "2026-12-08",
-   "updated": "2026-12-08",
-   "pushed": "2026-12-08T11:01:21Z",
-   "license": "GPL-3.0",
-   "language": "JavaScript",
-   "stars": 14,
-   "fork": false,
-   "assets": [
-    {
-     "kind": "rpm",
-     "platform": "desktop",
-     "name": "GMD-26.12.1-aarch64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-aarch64.rpm",
-     "size": 87353737,
-     "sha256": "f61ffe169e4b44b8a7a1e6841f438d2aab8e3836619274d6701afc292b3a6a02",
-     "arch": "aarch64"
-    },
-    {
-     "kind": "deb",
-     "platform": "desktop",
-     "name": "GMD-26.12.1-amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-amd64.deb",
-     "size": 104620624,
-     "sha256": "f182f1cdb783239e33fc9ebd9e983a6ef69113f6446283d1457cffcf5d834fa6",
-     "arch": "amd64"
-    },
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "GMD-26.12.1-arm64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-arm64.AppImage",
-     "size": 133468446,
-     "sha256": "43f7c6ad134d5b196427419f92a1844e6cc597bedd22bc3d4849e1da781ddc9e",
-     "arch": "arm64"
-    },
-    {
-     "kind": "deb",
-     "platform": "desktop",
-     "name": "GMD-26.12.1-arm64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-arm64.deb",
-     "size": 99302616,
-     "sha256": "6c222ced4a702287a4b1c9fd92cb538ba65243c941ea42f9bdcebded809af4ab",
-     "arch": "arm64"
-    },
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "GMD-26.12.1-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-x86_64.AppImage",
-     "size": 132297320,
-     "sha256": "67e65cf65465bf118a7617b15c58bd1259a479c24caaf03c3bfc54ce4715d2da",
-     "arch": "x86_64"
-    },
-    {
-     "kind": "rpm",
-     "platform": "desktop",
-     "name": "GMD-26.12.1-x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-x86_64.rpm",
-     "size": 92424313,
-     "sha256": "cfc8eac94466ef342324d5ee400c0dacbffcd7d7159c7eed1225f8e12174d857",
-     "arch": "x86_64"
     }
    ]
   },
@@ -1806,80 +1882,6 @@
    "stars": 1,
    "fork": false,
    "assets": []
-  },
-  {
-   "id": "GT-BMS",
-   "name": {
-    "ar": "مراقب البطاريات GT-BMS",
-    "en": "GT-BMS Battery Monitor"
-   },
-   "desc": {
-    "ar": "مراقبة أنظمة إدارة البطاريات عبر البلوتوث على أندرويد (JBD وJK وDaly وغيرها)، مع منبّهات الشحن.",
-    "en": "Bluetooth battery-management-system monitor for Android (JBD, JK, Daly and more), with charge alerts."
-   },
-   "category": "utilities",
-   "platforms": [
-    "desktop",
-    "android"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GT-BMS",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GT-BMS/",
-   "icon": "media/gt-bms/icon.webp",
-   "icon_src": [
-    "site-assets/gt-bms-icon.png",
-    "3b44c0f0d726b76e6083b88c6bd6e0710ceb7175"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": "media/gt-bms/qr.svg",
-   "version": "desktop-v1.0.1",
-   "released": "2026-12-03",
-   "updated": "2026-12-03",
-   "pushed": "2026-12-03T09:24:15Z",
-   "license": "GPL-3.0",
-   "language": "Kotlin",
-   "stars": 2,
-   "fork": false,
-   "assets": [
-    {
-     "kind": "rpm",
-     "platform": "desktop",
-     "name": "gt-bms-desktop-1.0.1-1.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.0.1/gt-bms-desktop-1.0.1-1.x86_64.rpm",
-     "size": 78034184,
-     "sha256": "2187ab9be35de0e8798dd0cd63f69c8b4237f9d0c2267bd397f92eb89686807f",
-     "arch": "x86_64"
-    },
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "GT-BMS-desktop-1.0.1-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.0.1/GT-BMS-desktop-1.0.1-x86_64.AppImage",
-     "size": 75614712,
-     "sha256": "16a8a646a8265355bb9d716f2c41db45e09f698a0e56ce98df47362ad5052074",
-     "arch": "x86_64"
-    },
-    {
-     "kind": "deb",
-     "platform": "desktop",
-     "name": "gt-bms-desktop_1.0.1_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.0.1/gt-bms-desktop_1.0.1_amd64.deb",
-     "size": 65472544,
-     "sha256": "7dff20a73f5843cd6370af42306a70c193fcfddc7f953622cf4c782843900e4d",
-     "arch": "amd64"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GT-BMS-v2.1-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v2.1/GT-BMS-v2.1-release.apk",
-     "size": 7017020,
-     "sha256": "c4ec877876b35dd3ed031bb972b11388dfe34b2fb783780747a76ce46271ed85",
-     "arch": "",
-     "version": "v2.1"
-    }
-   ]
   },
   {
    "id": "GT-MISHKATKIDS",
