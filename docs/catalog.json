@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T17:02Z",
+ "generated": "2026-12-20T14:32Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -26,7 +26,9 @@
    ],
    "shots": [
     "media/gmd/shot1.webp",
-    "media/gmd/shot2.webp"
+    "media/gmd/shot2.webp",
+    "media/gmd/shot3.webp",
+    "media/gmd/shot4.webp"
    ],
    "shot_src": [
     [
@@ -36,13 +38,21 @@
     [
      "screenshot/gmd-gui-main-menu-en.png",
      "445fe0efbcd77e7fa1c79b6420c347abe467ada3"
+    ],
+    [
+     "screenshots/audio.webp",
+     "ebfd4c15ed574992d42d8d2d33d740782dc1eb3a"
+    ],
+    [
+     "screenshots/bar.webp",
+     "dc1ecd1afacef11c023dcda62b622c64ceafb879"
     ]
    ],
    "qr": null,
-   "version": "v26.12.5",
-   "released": "2026-12-19",
-   "updated": "2026-12-19",
-   "pushed": "2026-12-19T13:28:42Z",
+   "version": "v26.12.6",
+   "released": "2026-12-20",
+   "updated": "2026-12-20",
+   "pushed": "2026-12-20T11:28:33Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 14,
@@ -51,55 +61,55 @@
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "GMD-26.12.5-aarch64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.5/GMD-26.12.5-aarch64.rpm",
-     "size": 87493097,
-     "sha256": "daaed542dbf83a58e0d3c2f273a98bc312f96876ae2c1cdd2b777593fc59e186",
+     "name": "GMD-26.12.6-aarch64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.6/GMD-26.12.6-aarch64.rpm",
+     "size": 87490453,
+     "sha256": "33fc95a5acc516920a067c078085bed015e464a2b5fc83c25bc2a505045d46a4",
      "arch": "aarch64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "GMD-26.12.5-amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.5/GMD-26.12.5-amd64.deb",
-     "size": 104747248,
-     "sha256": "cfb92a454db67fa234358bd847c35ba95030a447e1021225edfd6430c9d29520",
+     "name": "GMD-26.12.6-amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.6/GMD-26.12.6-amd64.deb",
+     "size": 104748996,
+     "sha256": "bdd97497f5fcc59bb887447ddd474a04cdff57ae2f01f8cf4d48d3d9255c6777",
      "arch": "amd64"
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GMD-26.12.5-arm64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.5/GMD-26.12.5-arm64.AppImage",
-     "size": 133812554,
-     "sha256": "f11f0d262736ab79b60a3f7ebcbe6b539e65e7ff4f9cc4d0688c707e40a10f9a",
+     "name": "GMD-26.12.6-arm64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.6/GMD-26.12.6-arm64.AppImage",
+     "size": 133812760,
+     "sha256": "940def252b5d2ede0044c65bd1aa4b198509c4ca460915bf8a434eaeacbd0b6b",
      "arch": "arm64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "GMD-26.12.5-arm64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.5/GMD-26.12.5-arm64.deb",
-     "size": 100180216,
-     "sha256": "6856cf22e9fec1267b9a3d9d33b27358126c440e0c9c93dc3fc75b71c97a20b3",
+     "name": "GMD-26.12.6-arm64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.6/GMD-26.12.6-arm64.deb",
+     "size": 100179368,
+     "sha256": "b44aeba9954c4d347d8ac88600d9cea35a29ed4c09c79cb74ea2cb14dfccbaae",
      "arch": "arm64"
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GMD-26.12.5-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.5/GMD-26.12.5-x86_64.AppImage",
-     "size": 132637292,
-     "sha256": "aa7b87934f5e396268368b761de98025a0b3ae96c2f9b93af5deaeffd383ad7b",
+     "name": "GMD-26.12.6-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.6/GMD-26.12.6-x86_64.AppImage",
+     "size": 132641643,
+     "sha256": "d3e7270e4a2aaea667e5699f3b0fee81465f0ab9ec80f5be8c5bdd320f602f15",
      "arch": "x86_64"
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "GMD-26.12.5-x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.5/GMD-26.12.5-x86_64.rpm",
-     "size": 92560205,
-     "sha256": "de3b6ec2dca23d0e78a42c24daa912e2317e863a582a0645f9907644532aeda2",
+     "name": "GMD-26.12.6-x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.6/GMD-26.12.6-x86_64.rpm",
+     "size": 92562725,
+     "sha256": "55de84acd2429e84063b2395b336e68fcd00ef98330bfb44fee81b6c2cb0237d",
      "arch": "x86_64"
     }
    ]
@@ -126,13 +136,35 @@
     "site-assets/gmd-icon.png",
     "17f7ea365a23d9e4ec4eec406ee11cd657f8d244"
    ],
-   "shots": [],
-   "shot_src": [],
+   "shots": [
+    "media/gmd-phone/shot1.webp",
+    "media/gmd-phone/shot2.webp",
+    "media/gmd-phone/shot3.webp",
+    "media/gmd-phone/shot4.webp"
+   ],
+   "shot_src": [
+    [
+     "site-assets/screens/audio.webp",
+     "007a6877885a0687afb4052407bc3f6367efa306"
+    ],
+    [
+     "site-assets/screens/bar.webp",
+     "2e6b1ed38f8f4fc2ceb57279b38cff2c780c0448"
+    ],
+    [
+     "site-assets/screens/en-menu.webp",
+     "ddc9d57bfedc6e71d6972f357236d5702bd530fd"
+    ],
+    [
+     "site-assets/screens/extras.webp",
+     "d4701c0266f1444721781cc35035e71c5ebceb4a"
+    ]
+   ],
    "qr": "media/gmd-phone/qr.svg",
-   "version": "v26.12.4",
-   "released": "2026-12-19",
-   "updated": "2026-12-19",
-   "pushed": "2026-12-19T13:28:27Z",
+   "version": "v26.12.5",
+   "released": "2026-12-20",
+   "updated": "2026-12-20",
+   "pushed": "2026-12-20T11:28:23Z",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 4,
@@ -141,46 +173,46 @@
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GMD-PHONE-v26.12.4-arm64-v8a-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.4/GMD-PHONE-v26.12.4-arm64-v8a-release.apk",
-     "size": 43037390,
-     "sha256": "bfb89e48efcc8e80e87926a7e0181c21e01ccc7adb41abd1e780f2ddff2dde7e",
+     "name": "GMD-PHONE-v26.12.5-arm64-v8a-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.5/GMD-PHONE-v26.12.5-arm64-v8a-release.apk",
+     "size": 43045728,
+     "sha256": "639cf6c6e0d73b1272f7dc6cc248522f8e235fdc89f88761abcde04cc86fae32",
      "arch": "arm64-v8a"
     },
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GMD-PHONE-v26.12.4-armeabi-v7a-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.4/GMD-PHONE-v26.12.4-armeabi-v7a-release.apk",
-     "size": 40408538,
-     "sha256": "88bf3af91eca87e1a8a2736ec2579a9145ab3175aab5ee4d65596060ceffb2c3",
+     "name": "GMD-PHONE-v26.12.5-armeabi-v7a-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.5/GMD-PHONE-v26.12.5-armeabi-v7a-release.apk",
+     "size": 40416881,
+     "sha256": "9dce845c331992b8eb8655e75f41ce2e3158ce45f8f86e0661ebdeec78384142",
      "arch": "armeabi-v7a"
     },
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GMD-PHONE-v26.12.4-universal-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.4/GMD-PHONE-v26.12.4-universal-release.apk",
-     "size": 155192341,
-     "sha256": "4664abbc3943c9ac2d1c39ee0860ef94c680e28a433fde4e56609fa2683d956d",
+     "name": "GMD-PHONE-v26.12.5-universal-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.5/GMD-PHONE-v26.12.5-universal-release.apk",
+     "size": 155200679,
+     "sha256": "4ee4a4e47149adb41ac2670dc28092d5e97f4854ca446e86f4dba77c48ece582",
      "arch": "universal"
     },
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GMD-PHONE-v26.12.4-x86-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.4/GMD-PHONE-v26.12.4-x86-release.apk",
-     "size": 44667559,
-     "sha256": "675b46a67145395a95d7e76157d1cd3d730365fd262c480ec6f85bd6166aa2bc",
+     "name": "GMD-PHONE-v26.12.5-x86-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.5/GMD-PHONE-v26.12.5-x86-release.apk",
+     "size": 44675899,
+     "sha256": "02a103d176da4dd5a6024dbb14ea52880ad37806becddb5023168240ba79e7b0",
      "arch": "x86"
     },
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GMD-PHONE-v26.12.4-x86_64-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.4/GMD-PHONE-v26.12.4-x86_64-release.apk",
-     "size": 45453207,
-     "sha256": "d5b01985bbce6ab4e846c69b1ba6eeab104836176e80bd04b7d3e2ccee01dfca",
+     "name": "GMD-PHONE-v26.12.5-x86_64-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.5/GMD-PHONE-v26.12.5-x86_64-release.apk",
+     "size": 45461552,
+     "sha256": "ab44f28ea38e444ddb7569a8a86c73359558c005396de631e57a3a42521832c9",
      "arch": "x86_64"
     }
    ]
@@ -212,47 +244,11 @@
    "qr": null,
    "version": "gnutux-os-pro-sale-12.2026",
    "released": "2026-12-11",
-   "updated": "2026-12-19",
-   "pushed": "2026-12-19T12:48:14Z",
+   "updated": "2026-12-20",
+   "pushed": "2026-12-20T09:30:28Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
-   "fork": false,
-   "assets": []
-  },
-  {
-   "id": "GNUTUX-STORE",
-   "name": {
-    "ar": "متجر GNUTUX",
-    "en": "GNUTUX Store"
-   },
-   "desc": {
-    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
-    "en": "Every GNUTUX project in one self-updating store that fits in any site."
-   },
-   "category": "system",
-   "platforms": [
-    "desktop",
-    "web"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
-   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
-   "page": "",
-   "icon": "media/gnutux-store/icon.svg",
-   "icon_src": [
-    "app/org.gnutux.Store.svg",
-    "91851c163173e3cac7ea0951951b6d9fb99d6204"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "",
-   "released": "",
-   "updated": "2026-12-19",
-   "pushed": "2026-12-19T12:01:14Z",
-   "license": "GPL-3.0",
-   "language": "Python",
-   "stars": 0,
    "fork": false,
    "assets": []
   },
@@ -283,10 +279,10 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-sharik/qr.svg",
-   "version": "v2.2.0",
-   "released": "2026-12-19",
-   "updated": "2026-12-19",
-   "pushed": "2026-12-19T10:39:29Z",
+   "version": "v2.3.0",
+   "released": "2026-12-20",
+   "updated": "2026-12-20",
+   "pushed": "2026-12-20T12:02:53Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 3,
@@ -295,76 +291,112 @@
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GT-SHARIK-2.2.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.2.0/GT-SHARIK-2.2.0.apk",
+     "name": "GT-SHARIK-2.3.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.3.0/GT-SHARIK-2.3.0.apk",
      "size": 2867052,
-     "sha256": "0ea627ab1af296104cd85e3ae69721df43b99e5908b7fb86d824d6203476ae46",
+     "sha256": "a2c1812ae63501f5492bf7627a003f08c6495a23d9726a7c6f6f14b883e903fd",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GT-SHARIK-2.2.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.2.0/GT-SHARIK-2.2.0.AppImage",
-     "size": 127167460,
-     "sha256": "307a5cfce583777822e74828512354972c8c4c6dc8a73a905d39a3b06d600c6b",
+     "name": "GT-SHARIK-2.3.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.3.0/GT-SHARIK-2.3.0.AppImage",
+     "size": 127167440,
+     "sha256": "0fd91f3c162b05e22c579a35b144cb93e4b97b1b5a5a2bad56a84e9ce56313c6",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "gt-sharik-2.2.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.2.0/gt-sharik-2.2.0.x86_64.rpm",
-     "size": 91377504,
-     "sha256": "59ac198b34feb74ffedb3eb3edacadc3dd69d7beb01f256f7d67ad45ea54a886",
+     "name": "gt-sharik-2.3.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.3.0/gt-sharik-2.3.0.x86_64.rpm",
+     "size": 91381120,
+     "sha256": "6420107a06356134dab0bf27cb67a0f348ded0587d582b174ce9d4c468f50f39",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "gt-sharik_2.2.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.2.0/gt-sharik_2.2.0_amd64.deb",
-     "size": 102867616,
-     "sha256": "aa1a6537a28546c69d1c34a20f100fb5360301a3f4ed30ec870714d6bde6d2d8",
+     "name": "gt-sharik_2.3.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.3.0/gt-sharik_2.3.0_amd64.deb",
+     "size": 102868908,
+     "sha256": "1c09094de8bf442e06bbc7f566f2688a06a2f9bc7b9190b66b63219299903ae9",
      "arch": "amd64"
     },
     {
      "kind": "apk",
      "platform": "android",
-     "name": "Sharik-Global-2.2.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.2.0/Sharik-Global-2.2.0.apk",
-     "size": 13963544,
-     "sha256": "87669c6486fcbcd59510695dc1c9369bdaab39e2ca8bec9fab59160beb07b081",
+     "name": "Sharik-Global-2.3.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.3.0/Sharik-Global-2.3.0.apk",
+     "size": 13967640,
+     "sha256": "0156d5b403eca296e616e7cb527cf6a054a191239e6550d7aa5d301c78d18b16",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "Sharik-Global-2.2.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.2.0/Sharik-Global-2.2.0.AppImage",
-     "size": 134400151,
-     "sha256": "6aaa1eb5363889263f22f1427fd4a82ecf8042b6f81e50c33ae1a56d801bc27e",
+     "name": "Sharik-Global-2.3.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.3.0/Sharik-Global-2.3.0.AppImage",
+     "size": 134404222,
+     "sha256": "9d7b6e7c49f8639d7a4f9451657deb487e3ea845450e85db3b0093440d1c0b18",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "sharik-global-2.2.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.2.0/sharik-global-2.2.0.x86_64.rpm",
-     "size": 96329756,
-     "sha256": "3c8b10b2858027df7bd48e5548977d5c0e3fcc002e02449091a6bcf0216bc223",
+     "name": "sharik-global-2.3.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.3.0/sharik-global-2.3.0.x86_64.rpm",
+     "size": 96329024,
+     "sha256": "b9b3cdd5956ec19fb708a189b2c8b318a7c301de37638b043942a7dcfaf19a92",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "sharik-global_2.2.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.2.0/sharik-global_2.2.0_amd64.deb",
-     "size": 108446988,
-     "sha256": "0e676c98ea65efafe9e3a62e7a584f345c05f5671a0521e1951e5731541cdc52",
+     "name": "sharik-global_2.3.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v2.3.0/sharik-global_2.3.0_amd64.deb",
+     "size": 108448460,
+     "sha256": "43770cbf196e67e59748d7eb965b9a01d678f3448f64c299a91503a6cdf11130",
      "arch": "amd64"
     }
    ]
+  },
+  {
+   "id": "GNUTUX-STORE",
+   "name": {
+    "ar": "متجر GNUTUX",
+    "en": "GNUTUX Store"
+   },
+   "desc": {
+    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
+    "en": "Every GNUTUX project in one self-updating store that fits in any site."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
+   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
+   "page": "",
+   "icon": "media/gnutux-store/icon.svg",
+   "icon_src": [
+    "app/org.gnutux.Store.svg",
+    "91851c163173e3cac7ea0951951b6d9fb99d6204"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "",
+   "released": "",
+   "updated": "2026-12-19",
+   "pushed": "2026-12-19T17:02:42Z",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 0,
+   "fork": false,
+   "assets": []
   },
   {
    "id": "GT-BMS",
@@ -573,7 +605,7 @@
    "pushed": "2026-12-07T12:29:52Z",
    "license": "GPL-3.0",
    "language": "TypeScript",
-   "stars": 7,
+   "stars": 8,
    "fork": false,
    "assets": [
     {
