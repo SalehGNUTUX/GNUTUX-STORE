@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T00:21Z",
+ "generated": "2026-12-24T08:50Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -29,8 +29,8 @@
    "qr": null,
    "version": "gnutux-os-pro-sale-12.2026",
    "released": "2026-12-11",
-   "updated": "2026-12-23",
-   "pushed": "2026-12-23T19:20:09Z",
+   "updated": "2026-12-24",
+   "pushed": "2026-12-24T00:53:52Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
@@ -65,89 +65,13 @@
    "qr": null,
    "version": "",
    "released": "",
-   "updated": "2026-12-23",
-   "pushed": "2026-12-23T19:00:36Z",
+   "updated": "2026-12-24",
+   "pushed": "2026-12-24T00:21:08Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 0,
    "fork": false,
    "assets": []
-  },
-  {
-   "id": "GT-BMS",
-   "name": {
-    "ar": "مراقب البطاريات GT-BMS",
-    "en": "GT-BMS Battery Monitor"
-   },
-   "desc": {
-    "ar": "مراقبة أنظمة إدارة البطاريات عبر البلوتوث على أندرويد (JBD وJK وDaly وغيرها)، مع منبّهات الشحن.",
-    "en": "Bluetooth battery-management-system monitor for Android (JBD, JK, Daly and more), with charge alerts."
-   },
-   "category": "utilities",
-   "platforms": [
-    "desktop",
-    "android"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GT-BMS",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GT-BMS/",
-   "icon": "media/gt-bms/icon.webp",
-   "icon_src": [
-    "site-assets/gt-bms-icon.png",
-    "3b44c0f0d726b76e6083b88c6bd6e0710ceb7175"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": "media/gt-bms/qr.svg",
-   "version": "v2.4",
-   "released": "2026-12-23",
-   "updated": "2026-12-23",
-   "pushed": "2026-12-23T13:33:53Z",
-   "license": "GPL-3.0",
-   "language": "Kotlin",
-   "stars": 2,
-   "fork": false,
-   "assets": [
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GT-BMS-v2.4-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v2.4/GT-BMS-v2.4-release.apk",
-     "size": 7375528,
-     "sha256": "fb8244cab4036239212304d531cbba94c95ddd85e08787cc3e6d775ba175229f",
-     "arch": ""
-    },
-    {
-     "kind": "rpm",
-     "platform": "desktop",
-     "name": "gt-bms-desktop-1.2-1.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.2/gt-bms-desktop-1.2-1.x86_64.rpm",
-     "size": 79751318,
-     "sha256": "b8a9de42770cb517ddb73c242b767bfa459959c7c6ddb52c2e697be9e0905a5c",
-     "arch": "x86_64",
-     "version": "desktop-v1.2"
-    },
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "GT-BMS-desktop-1.2-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.2/GT-BMS-desktop-1.2-x86_64.AppImage",
-     "size": 77130232,
-     "sha256": "13007996cc2d772d668a2d5d85cd4acd5cedf79173db2b11ef74bdb30613381c",
-     "arch": "x86_64",
-     "version": "desktop-v1.2"
-    },
-    {
-     "kind": "deb",
-     "platform": "desktop",
-     "name": "gt-bms-desktop_1.2_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.2/gt-bms-desktop_1.2_amd64.deb",
-     "size": 69987722,
-     "sha256": "ed108b874ea56439efbd786193eeb9c4f37b1b34cfb7baf2d88ff624721a6d9c",
-     "arch": "amd64",
-     "version": "desktop-v1.2"
-    }
-   ]
   },
   {
    "id": "GT-SHARIK",
@@ -178,8 +102,8 @@
    "qr": "media/gt-sharik/qr.svg",
    "version": "v2.4.8",
    "released": "2026-12-23",
-   "updated": "2026-12-23",
-   "pushed": "2026-12-23T19:38:56Z",
+   "updated": "2026-12-24",
+   "pushed": "2026-12-24T08:26:21Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 3,
@@ -382,6 +306,82 @@
      "size": 104735128,
      "sha256": "4c193d04868cf165ddc2fc96382bd93377c3f624f4b721a4cbbba1dcdcb7d3fa",
      "arch": "arm64"
+    }
+   ]
+  },
+  {
+   "id": "GT-BMS",
+   "name": {
+    "ar": "مراقب البطاريات GT-BMS",
+    "en": "GT-BMS Battery Monitor"
+   },
+   "desc": {
+    "ar": "مراقبة أنظمة إدارة البطاريات عبر البلوتوث على أندرويد (JBD وJK وDaly وغيرها)، مع منبّهات الشحن.",
+    "en": "Bluetooth battery-management-system monitor for Android (JBD, JK, Daly and more), with charge alerts."
+   },
+   "category": "utilities",
+   "platforms": [
+    "desktop",
+    "android"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GT-BMS",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GT-BMS/",
+   "icon": "media/gt-bms/icon.webp",
+   "icon_src": [
+    "site-assets/gt-bms-icon.png",
+    "3b44c0f0d726b76e6083b88c6bd6e0710ceb7175"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": "media/gt-bms/qr.svg",
+   "version": "v2.4",
+   "released": "2026-12-23",
+   "updated": "2026-12-23",
+   "pushed": "2026-12-23T13:33:53Z",
+   "license": "GPL-3.0",
+   "language": "Kotlin",
+   "stars": 2,
+   "fork": false,
+   "assets": [
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GT-BMS-v2.4-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v2.4/GT-BMS-v2.4-release.apk",
+     "size": 7375528,
+     "sha256": "fb8244cab4036239212304d531cbba94c95ddd85e08787cc3e6d775ba175229f",
+     "arch": ""
+    },
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "gt-bms-desktop-1.2-1.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.2/gt-bms-desktop-1.2-1.x86_64.rpm",
+     "size": 79751318,
+     "sha256": "b8a9de42770cb517ddb73c242b767bfa459959c7c6ddb52c2e697be9e0905a5c",
+     "arch": "x86_64",
+     "version": "desktop-v1.2"
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "GT-BMS-desktop-1.2-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.2/GT-BMS-desktop-1.2-x86_64.AppImage",
+     "size": 77130232,
+     "sha256": "13007996cc2d772d668a2d5d85cd4acd5cedf79173db2b11ef74bdb30613381c",
+     "arch": "x86_64",
+     "version": "desktop-v1.2"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "gt-bms-desktop_1.2_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.2/gt-bms-desktop_1.2_amd64.deb",
+     "size": 69987722,
+     "sha256": "ed108b874ea56439efbd786193eeb9c4f37b1b34cfb7baf2d88ff624721a6d9c",
+     "arch": "amd64",
+     "version": "desktop-v1.2"
     }
    ]
   },
