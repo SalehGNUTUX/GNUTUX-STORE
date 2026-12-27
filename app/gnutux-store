@@ -6,7 +6,7 @@
 #
 #   gnutux-store                open the store
 #   gnutux-store --app GT-SALAT open an app's page
-#   gnutux-store --page updates open a list (all, installed, updates)
+#   gnutux-store --page updates open a list (all, installed, updates, latest)
 #
 # Linux apps install for the current user, without administrator rights:
 #   AppImage -> ~/Applications/<id>.AppImage, checked against the release's
@@ -18,6 +18,8 @@
 
 import copy
 import hashlib
+import socket
+import ssl
 import http.client
 import json
 import os
@@ -27,6 +29,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 
 import gi
@@ -57,6 +60,11 @@ LIVE_KEEP, LIVE_MOST = 600, 8  # seconds a GitHub answer is kept; projects asked
 CACHE = os.path.join(GLib.get_user_cache_dir(), "gnutux-store")
 DATA_DIR = os.path.join(GLib.get_user_data_dir(), "gnutux-store")
 INSTALLED = os.path.join(DATA_DIR, "installed.json")
+# A copy of the catalog made when the system image was built, so a new system
+# with no connection yet still shows every app.
+BUNDLED = "/usr/share/gnutux-store/catalog.json"
+NEW_DAYS = 14  # a release this recent gets the "New" label
+RETRY = (10, 30, 90, 300)  # seconds between automatic retries of the catalog
 ICON_DIR = os.path.join(DATA_DIR, "icons")
 APPS_DIR = os.path.join(GLib.get_home_dir(), "Applications")
 DESKTOP_DIR = os.path.join(GLib.get_user_data_dir(), "applications")
@@ -69,7 +77,13 @@ SAFE_MEDIA = re.compile(r"^media/[a-z0-9._-]+/[A-Za-z0-9._-]+$")
 UI = {
     "ar": {
         "title": "متجر GNUTUX", "sub": "كل مشاريع GNUTUX الحرة",
-        "all": "كل التطبيقات", "installed": "المثبّتة", "updates": "التحديثات",
+        "all": "كل التطبيقات", "installed": "المثبّتة", "updates": "التحديثات", "latest": "أحدث الإصدارات",
+        "new": "جديد", "empty_latest": "لا توجد إصدارات منشورة بعد.",
+        "bundled": "تُعرض القائمة التي جاءت مع النظام، وستُحدَّث حين يتوفر الاتصال.",
+        "why_net": "لا يوجد اتصال بالإنترنت.",
+        "why_clock": "فشل الاتصال الآمن؛ تحقّق من أن تاريخ الجهاز وساعته صحيحان.",
+        "why_server": "خادم المتجر لا يجيب الآن.",
+        "auto_retry": "ستُعاد المحاولة تلقائيًا.", "saved": "تُعرض آخر قائمة محفوظة.",
         "search": "ابحث عن تطبيق…", "refresh": "تحديث القائمة",
         "p_all": "الكل", "desktop": "لينكس", "android": "أندرويد", "web": "ويب", "cli": "الطرفية",
         "offline": "تعذّر الاتصال بالإنترنت؛ تُعرض آخر قائمة محفوظة.",
@@ -100,7 +114,13 @@ UI = {
     },
     "en": {
         "title": "GNUTUX Store", "sub": "Every free GNUTUX project",
-        "all": "All apps", "installed": "Installed", "updates": "Updates",
+        "all": "All apps", "installed": "Installed", "updates": "Updates", "latest": "Latest releases",
+        "new": "New", "empty_latest": "No releases published yet.",
+        "bundled": "Showing the list that came with the system; it will be refreshed once there is a connection.",
+        "why_net": "There is no internet connection.",
+        "why_clock": "The secure connection failed; check that the computer's date and time are right.",
+        "why_server": "The store's server is not answering right now.",
+        "auto_retry": "It will try again by itself.", "saved": "Showing the last saved list.",
         "search": "Search apps…", "refresh": "Refresh the list",
         "p_all": "All", "desktop": "Linux", "android": "Android", "web": "Web", "cli": "Terminal",
         "offline": "No internet connection; showing the last saved list.",
@@ -132,6 +152,13 @@ UI = {
     "fr": {
         "title": "Boutique GNUTUX", "sub": "Tous les projets libres GNUTUX",
         "all": "Toutes les applications", "installed": "Installées", "updates": "Mises à jour",
+        "latest": "Dernières versions", "new": "Nouveau", "empty_latest": "Aucune version publiée pour l'instant.",
+        "bundled": "Affichage de la liste fournie avec le système ; elle sera actualisée dès qu'il y aura une connexion.",
+        "why_net": "Pas de connexion internet.",
+        "why_clock": "La connexion sécurisée a échoué ; vérifiez la date et l'heure de l'ordinateur.",
+        "why_server": "Le serveur de la boutique ne répond pas pour le moment.",
+        "auto_retry": "Une nouvelle tentative aura lieu automatiquement.",
+        "saved": "Affichage de la dernière liste enregistrée.",
         "search": "Rechercher une application…", "refresh": "Actualiser la liste",
         "p_all": "Tout", "desktop": "Linux", "android": "Android", "web": "Web", "cli": "Terminal",
         "offline": "Pas de connexion internet ; affichage de la dernière liste enregistrée.",
@@ -214,6 +241,7 @@ button.card:hover { border-color: #D9AA2A; background-color: rgba(48,42,28,0.65)
                 border-radius: 999px; padding: 2px 16px; margin-top: 2px; }
 .pill { color: #EED229; border: 1px solid rgba(217,170,42,0.40); border-radius: 999px; padding: 0 8px; font-size: 8.5pt; }
 .pill-on { background: #D9AA2A; color: #120E05; border-radius: 999px; padding: 0 8px; font-size: 8.5pt; font-weight: 700; }
+.pill-new { background: #EED229; color: #120E05; border-radius: 999px; padding: 0 8px; font-size: 8.5pt; font-weight: 800; }
 .pill-up { background: rgba(39,174,96,0.85); color: #04140A; border-radius: 999px; padding: 0 8px; font-size: 8.5pt; font-weight: 700; }
 .letter { background: radial-gradient(circle at 30% 25%, #EED229, #D9AA2A 60%, #8a6a12); color: #120E05;
           font-weight: 800; border-radius: 16px; }
@@ -313,6 +341,27 @@ SYSTEM_IDS = {"GT-MISHKATKIDS": ["tilmithi"], "GMD": ["gmd-gui"], "GT-STACER": [
 def fetch(url, timeout=30):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "gnutux-store"}),
                                   timeout=timeout)
+
+
+def why(ex):
+    """The reason a download failed, in words a user can act on."""
+    if isinstance(ex, ssl.SSLCertVerificationError) or isinstance(getattr(ex, "reason", None), ssl.SSLError):
+        return "why_clock"
+    if isinstance(ex, urllib.error.HTTPError) or isinstance(ex, (ValueError, http.client.HTTPException)):
+        return "why_server"
+    return "why_net"
+
+
+def days_ago(date):
+    try:
+        return (time.time() - time.mktime(time.strptime(date[:10], "%Y-%m-%d"))) / 86400
+    except (TypeError, ValueError):
+        return None
+
+
+def is_new(a):
+    d = days_ago(a.get("released") or "")
+    return d is not None and d <= NEW_DAYS
 
 
 class GitHub:
@@ -547,6 +596,10 @@ class Store(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self.catalog = read_json(os.path.join(CACHE, "catalog.json"), {})
+        self.bundled = not self.catalog.get("apps")
+        if self.bundled:
+            self.catalog = read_json(BUNDLED, {})
+        self.why, self.tries, self.retry_id = "", 0, 0
         self.installed = read_json(INSTALLED, {})
         self.media = Media()
         self.github = GitHub()
@@ -624,15 +677,36 @@ class Store(Adw.Application):
                 news = self.github.merge(copy.deepcopy(data))
                 if news:
                     GLib.idle_add(self.catalog_ready, news, True)
-            except (OSError, ValueError) as ex:
+            except (OSError, ValueError, http.client.HTTPException) as ex:
                 print("gnutux-store: catalog:", ex, file=sys.stderr)
-                GLib.idle_add(self.catalog_ready, None, False)
+                GLib.idle_add(self.catalog_failed, why(ex))
         threading.Thread(target=work, daemon=True).start()
+
+    def catalog_failed(self, reason):
+        self.why = reason
+        self.tries += 1
+        if self.tries <= len(RETRY) and not self.retry_id:
+            self.retry_id = GLib.timeout_add_seconds(RETRY[self.tries - 1], self.retry_now)
+        self.catalog_ready(None, False)
+        return False
+
+    def retry_now(self, *_a):
+        self.retry_id = 0
+        self.refresh_catalog()
+        return False
+
+    def network_changed(self, monitor, available):
+        if available and (self.why or self.bundled) and not self.retry_id:
+            self.retry_id = GLib.timeout_add_seconds(2, self.retry_now)
 
     def catalog_ready(self, data, ok):
         self.set_loading(False)
         if data:
             self.catalog = data
+        if ok:
+            self.why, self.tries, self.bundled = "", 0, False
+        self.banner.set_title(tr("bundled") if self.bundled else
+                              f"{tr(self.why)} {tr('saved')}" if self.why and self.why != "why_net" else tr("offline"))
         self.banner.set_revealed(not ok and bool(self.apps()))
         self.update_counts()
         self.render()
@@ -652,7 +726,7 @@ class Store(Adw.Application):
         for i, a in enumerate(args[:-1]):
             if a == "--app":
                 self.start_app = args[i + 1]
-            if a == "--page" and args[i + 1] in ("all", "installed", "updates"):
+            if a == "--page" and args[i + 1] in ("all", "installed", "updates", "latest"):
                 self.list = args[i + 1]
         if self.win:
             self.win.present()
@@ -699,12 +773,13 @@ class Store(Adw.Application):
             side.append(pill)
         side.append(label(tr("sub"), "muted", xalign=0.5))
         side.append(Gtk.Box(height_request=8))
-        self.side_keys = ["all", "installed", "updates"] + [c[0] for c in CATEGORIES]
+        self.side_keys = ["all", "installed", "updates", "latest"] + [c[0] for c in CATEGORIES]
         self.side = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
         self.side.add_css_class("navigation-sidebar")
         self.counts = {}
         rows = [("all", "view-app-grid-symbolic", tr("all")), ("installed", "object-select-symbolic", tr("installed")),
-                ("updates", "system-software-update-symbolic", tr("updates"))]
+                ("updates", "system-software-update-symbolic", tr("updates")),
+                ("latest", "document-open-recent-symbolic", tr("latest"))]
         rows += [(cid, icon, cat_name(cid)) for cid, icon, *_ in CATEGORIES]
         for key, icon, text in rows:
             box = Gtk.Box(spacing=10)
@@ -715,7 +790,7 @@ class Store(Adw.Application):
             box.append(n)
             self.counts[key] = n
             self.side.append(box)
-            if key == "updates":
+            if key == "latest":
                 head = label(tr("sections"), "muted", wrap=False)
                 head.set_margin_top(10)
                 self.side.append(Gtk.ListBoxRow(child=head, selectable=False, activatable=False))
@@ -758,6 +833,8 @@ class Store(Adw.Application):
             plats.append(b)
 
         self.banner = Adw.Banner(title=tr("offline"))
+        mon = Gio.NetworkMonitor.get_default()
+        mon.connect("network-changed", self.network_changed)
         self.body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True)
         browse = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         browse.append(self.banner)
@@ -774,14 +851,14 @@ class Store(Adw.Application):
         self.nav.add_controller(esc)
 
         self.toasts = Adw.ToastOverlay(child=self.nav)
-        content = Adw.ToolbarView()
+        content = Adw.ToolbarView(hexpand=True)  # else it shrinks to its children and the window buttons leave the corner
         content.add_top_bar(header)
         content.set_content(self.toasts)
         root = Gtk.Box()
         root.append(side)
         root.append(content)
         self.win.set_content(root)
-        idx = {"all": 0, "installed": 1, "updates": 2}.get(self.list, 0)
+        idx = {"all": 0, "installed": 1, "updates": 2, "latest": 3}.get(self.list, 0)
         self.side.select_row(self.side.get_row_at_index(idx))
         self.win.present()
 
@@ -796,7 +873,7 @@ class Store(Adw.Application):
         if not row:
             return
         i = row.get_index()
-        keys = ["all", "installed", "updates", None] + [c[0] for c in CATEGORIES]
+        keys = ["all", "installed", "updates", "latest", None] + [c[0] for c in CATEGORIES]
         self.list = keys[i] if i < len(keys) and keys[i] else "all"
         if self.detail:
             self.nav.pop_to_tag("browse")
@@ -820,7 +897,9 @@ class Store(Adw.Application):
                 continue
             if self.list == "updates" and self.state(a) != "update":
                 continue
-            if self.list not in ("all", "installed", "updates") and a.get("category") != self.list:
+            if self.list == "latest" and not a.get("released"):
+                continue
+            if self.list not in ("all", "installed", "updates", "latest") and a.get("category") != self.list:
                 continue
             if self.plat != "all" and self.plat not in a.get("platforms", []):
                 continue
@@ -829,12 +908,15 @@ class Store(Adw.Application):
                 if not all(w in hay for w in self.query.split()):
                     continue
             out.append(a)
+        if self.list == "latest":  # newest release first
+            out.sort(key=lambda a: a.get("released") or "", reverse=True)
         return out
 
     def update_counts(self):
         apps = self.apps()
         n = {"all": len(apps), "installed": sum(1 for a in apps if a["id"] in self.installed or self.state(a)),
-             "updates": sum(1 for a in apps if self.state(a) == "update")}
+             "updates": sum(1 for a in apps if self.state(a) == "update"),
+             "latest": sum(1 for a in apps if is_new(a))}
         for cid, *_ in CATEGORIES:
             n[cid] = sum(1 for a in apps if a.get("category") == cid)
         for k, lb in self.counts.items():
@@ -863,11 +945,15 @@ class Store(Adw.Application):
         if not self.win:
             return
         if not self.apps():
-            self.set_body(self.placeholder(tr("first_offline"), retry=True))
+            text = tr("first_offline")
+            if self.why:
+                text = f"{tr(self.why)}\n{tr('auto_retry')}" if self.tries <= len(RETRY) else tr(self.why)
+            self.set_body(self.placeholder(text, retry=True))
             return
         items = self.visible()
         if not items:
-            msg = {"installed": tr("empty_installed"), "updates": tr("empty_updates")}.get(self.list, tr("empty"))
+            msg = {"installed": tr("empty_installed"), "updates": tr("empty_updates"),
+                   "latest": tr("empty_latest")}.get(self.list, tr("empty"))
             self.set_body(self.placeholder(msg))
             return
         col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=24, margin_end=24,
@@ -913,6 +999,8 @@ class Store(Adw.Application):
             if st:
                 text = {"update": tr("has_update"), "system": tr("in_system")}.get(st, tr("is_installed"))
                 box.append(label(text, "pill-up" if st == "update" else "pill-on", wrap=False))
+        if is_new(a):
+            box.append(label(tr("new"), "pill-new", wrap=False))
         for p in a.get("platforms", []):
             if p in PLAT_ICONS:
                 box.append(label(tr(p), "pill", wrap=False))
