@@ -82,3 +82,4 @@ dialog::backdrop { background:rgba(0,0,0,.65); backdrop-filter:blur(4px); }
   .chip { flex:none; white-space:nowrap; } }
 @media (prefers-reduced-motion:reduce) { .app { transition:none; } }
 .pl.new { background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#120E05; border-color:transparent; font-weight:700; padding:1px 9px; }
+.newb { display:inline-block; vertical-align:middle; margin-inline-start:6px; padding:0 8px; border-radius:999px; font-size:.72rem; font-weight:800; background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#120E05; }

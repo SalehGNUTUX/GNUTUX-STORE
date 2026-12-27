@@ -594,6 +594,9 @@ def fetch():
 
 
 # --------------------------------------------------------------------- render
+LATEST = 8  # releases in the "Latest releases" list
+NEW_DAYS = 14  # a release this recent gets the "New" label (web/store.js)
+
 T = {
     "ar": {"dir": "rtl", "lang_name": "العربية",
            "search": "ابحث عن تطبيق…", "all": "الكل", "apps": "تطبيقاً", "empty": "لا يوجد تطبيق يطابق بحثك.",
@@ -601,7 +604,7 @@ T = {
            "version": "الإصدار", "updated": "آخر تحديث", "license": "الرخصة", "close": "إغلاق",
            "scan": "امسح الرمز بهاتفك لتنزيل التطبيق", "sha": "بصمات SHA-256 للتحقق من الملفات", "copy": "نسخ", "copied": "نُسخ ✓",
            "cli_hint": "أداة طرفية: تعليمات التثبيت في صفحة المشروع على GitHub.",
-           "gen": "حُدّثت القائمة تلقائياً من GitHub في", "live": "فُحص الجديد مباشرة من GitHub الساعة", "new": "جديد", "fork": "نسخة معدّلة من مشروع آخر",
+           "gen": "حُدّثت القائمة تلقائياً من GitHub في", "live": "فُحص الجديد مباشرة من GitHub الساعة", "new": "جديد", "latest": "أحدث الإصدارات", "fork": "نسخة معدّلة من مشروع آخر",
            "kinds": {"apk": "APK", "appimage": "AppImage", "deb": "DEB", "rpm": "RPM", "flatpak": "Flatpak",
                      "snap": "Snap", "windows": "ويندوز", "mac": "ماك"},
            "sys": "نظامك:", "fams": {"deb": "ديبيان / أوبونتو / مينت", "rpm": "فيدورا / أوبن سوزي",
@@ -613,7 +616,7 @@ T = {
            "version": "Version", "updated": "Updated", "license": "License", "close": "Close",
            "scan": "Scan the code with your phone to download the app", "sha": "SHA-256 checksums to verify the files", "copy": "Copy", "copied": "Copied ✓",
            "cli_hint": "A terminal tool: install instructions are on its GitHub page.",
-           "gen": "List updated automatically from GitHub on", "live": "Checked for news directly on GitHub at", "new": "New", "fork": "Modified version of another project",
+           "gen": "List updated automatically from GitHub on", "live": "Checked for news directly on GitHub at", "new": "New", "latest": "Latest releases", "fork": "Modified version of another project",
            "kinds": {"apk": "APK", "appimage": "AppImage", "deb": "DEB", "rpm": "RPM", "flatpak": "Flatpak",
                      "snap": "Snap", "windows": "Windows", "mac": "macOS"},
            "sys": "Your system:", "fams": {"deb": "Debian / Ubuntu / Mint", "rpm": "Fedora / openSUSE",
@@ -668,6 +671,12 @@ def render_page(k, data, pages):
                 f'<span class="desc">{e(a["desc"][k])}</span><span class="pls">{badges}</span></span></button>')
 
     sections = []
+    # The newest releases first, as a list of their own (the desktop store has
+    # the same); its cards also stay in their category.
+    newest = sorted((a for a in apps if a.get("released")), key=lambda a: a["released"], reverse=True)[:LATEST]
+    if newest:
+        sections.append(f'<section class="cat latest" data-cat="latest"><h2>{e(t["latest"])} <span class="n">{len(newest)}</span></h2>'
+                        f'<div class="st-grid">{"".join(card(a) for a in newest)}</div></section>')
     for c, label in cats:
         items = [a for a in apps if a["category"] == c]
         if items:
@@ -678,6 +687,8 @@ def render_page(k, data, pages):
     plat_chips += [f'<button type="button" class="chip" data-plat="{p}">{svg(p)}{e(plat_name[p])} '
                    f'<span class="n">{counts[p]}</span></button>' for p, *_ in PLATFORMS if counts[p]]
     cat_chips = [f'<button type="button" class="chip on" data-cat="all">{e(t["all"])}</button>']
+    if newest:
+        cat_chips.append(f'<button type="button" class="chip" data-cat="latest">{e(t["latest"])}</button>')
     cat_chips += [f'<button type="button" class="chip" data-cat="{c}">{e(label)}</button>'
                   for c, label in cats if any(a["category"] == c for a in apps)]
 

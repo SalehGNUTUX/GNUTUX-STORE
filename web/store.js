@@ -13,7 +13,10 @@
   function apply() {
     var any = false, words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     document.querySelectorAll(".cat").forEach(function (sec) {
-      var vis = 0, catOk = state.cat === "all" || sec.dataset.cat === state.cat;
+      // "Latest releases" repeats cards of the categories: shown alone, or on
+      // top of "All" while nothing is searched
+      var latest = sec.dataset.cat === "latest";
+      var vis = 0, catOk = state.cat === "all" ? !(latest && words.length) : sec.dataset.cat === state.cat;
       sec.querySelectorAll(".app").forEach(function (c) {
         var ok = catOk && (state.plat === "all" || (" " + c.dataset.plat + " ").indexOf(" " + state.plat + " ") >= 0)
           && words.every(function (w) { return c.dataset.q.indexOf(w) >= 0; });
@@ -31,10 +34,21 @@
     });
   }
   chips("plats", "plat"); chips("cats", "cat");
+  // "New" on releases of the last 14 days (tools/build.py NEW_DAYS)
+  function markNew() {
+    var now = Date.now();
+    document.querySelectorAll(".app").forEach(function (c) {
+      var a = byId[c.dataset.id], b = c.querySelector(".txt b");
+      if (!a || !b || b.querySelector(".newb")) return;
+      var at = a.released ? Date.parse(a.released + "T00:00:00Z") : NaN;
+      if (at && now - at <= 14 * 86400000) b.insertAdjacentHTML("beforeend", ' <span class="newb">' + esc(T.new) + "</span>");
+    });
+  }
   q.addEventListener("input", function () { state.q = q.value; apply(); });
 
   var dlg = document.getElementById("dlg"), body = document.getElementById("dlgbody");
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+  markNew();
   function size(n) { return n > 1048576 ? (n / 1048576).toFixed(n > 104857600 ? 0 : 1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
   function icon(a, cls) {
     var card = document.querySelector('.app[data-id="' + CSS.escape(a.id) + '"] .ico');
@@ -244,6 +258,7 @@
       var p = c.dataset.plat, n = c.querySelector(".n");
       if (n) n.textContent = D.apps.filter(function (a) { return p === "all" || a.platforms.indexOf(p) >= 0; }).length;
     });
+    markNew();
   }
   function news() {
     if (!D.owner) return;
