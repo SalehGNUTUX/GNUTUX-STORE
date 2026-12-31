@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T19:30Z",
+ "generated": "2026-12-31T17:54Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -29,11 +29,46 @@
    "qr": null,
    "version": "gnutux-os-sale-26.12.27",
    "released": "2026-12-27",
-   "updated": "2026-12-30",
-   "pushed": "2026-12-30T12:19:46Z",
+   "updated": "2026-12-31",
+   "pushed": "2026-12-31T11:12:16Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
+   "fork": false,
+   "assets": []
+  },
+  {
+   "id": "GT-NEWSTECH",
+   "name": {
+    "ar": "أخبار التقنية",
+    "en": "GNUTUX NewsTech"
+   },
+   "desc": {
+    "ar": "موقع إخباري وتقني مفتوح المصدر، يغطي مشاريع GNUTUX، البرمجيات الحرة، غنو/لينكس، أخبار التقنية، الذكاء الاصطناعي، وألعاب لينكس — بالعربية والإنجليزية.",
+    "en": "An open-source news site: GNUTUX projects, free software, GNU/Linux, tech, AI and Linux gaming, in Arabic and English."
+   },
+   "category": "internet",
+   "platforms": [
+    "web"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GT-NEWSTECH",
+   "web": "https://salehgnutux.github.io/GT-NEWSTECH/",
+   "page": "",
+   "icon": "media/gt-newstech/icon.webp",
+   "icon_src": [
+    "assets/icons/gt-newstech-icon.png",
+    "7bd4bf74b071cd8752e9d15dd942c219d7661832"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "",
+   "released": "",
+   "updated": "2026-12-31",
+   "pushed": "2026-12-31T12:08:40Z",
+   "license": "AGPL-3.0",
+   "language": "JavaScript",
+   "stars": 4,
    "fork": false,
    "assets": []
   },
@@ -66,45 +101,10 @@
    "version": "",
    "released": "",
    "updated": "2026-12-30",
-   "pushed": "2026-12-30T11:52:22Z",
+   "pushed": "2026-12-30T19:30:19Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 0,
-   "fork": false,
-   "assets": []
-  },
-  {
-   "id": "GT-NEWSTECH",
-   "name": {
-    "ar": "أخبار التقنية",
-    "en": "GNUTUX NewsTech"
-   },
-   "desc": {
-    "ar": "موقع إخباري وتقني مفتوح المصدر، يغطي مشاريع GNUTUX، البرمجيات الحرة، غنو/لينكس، أخبار التقنية، الذكاء الاصطناعي، وألعاب لينكس — بالعربية والإنجليزية.",
-    "en": "An open-source news site: GNUTUX projects, free software, GNU/Linux, tech, AI and Linux gaming, in Arabic and English."
-   },
-   "category": "internet",
-   "platforms": [
-    "web"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GT-NEWSTECH",
-   "web": "https://salehgnutux.github.io/GT-NEWSTECH/",
-   "page": "",
-   "icon": "media/gt-newstech/icon.webp",
-   "icon_src": [
-    "assets/icons/gt-newstech-icon.png",
-    "7bd4bf74b071cd8752e9d15dd942c219d7661832"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "",
-   "released": "",
-   "updated": "2026-12-30",
-   "pushed": "2026-12-30T11:14:25Z",
-   "license": "AGPL-3.0",
-   "language": "JavaScript",
-   "stars": 4,
    "fork": false,
    "assets": []
   },
