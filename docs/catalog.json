@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T06:51Z",
+ "generated": "2027-01-01T16:41Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -29,8 +29,8 @@
    "qr": null,
    "version": "gnutux-os-sale-26.12.27",
    "released": "2026-12-27",
-   "updated": "2026-12-31",
-   "pushed": "2026-12-31T23:54:54Z",
+   "updated": "2027-01-01",
+   "pushed": "2027-01-01T07:41:02Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
@@ -65,8 +65,8 @@
    "qr": null,
    "version": "",
    "released": "",
-   "updated": "2026-12-31",
-   "pushed": "2026-12-31T23:35:33Z",
+   "updated": "2027-01-01",
+   "pushed": "2027-01-01T06:51:17Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 0,
